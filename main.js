@@ -115,13 +115,35 @@
       '<td><label class="sr-only">Dekor-Kategorie</label><select class="dekor">' + DEKOR_OPTIONS.map((o) => '<option value="' + o + '">' + o + '</option>').join("") + '</select></td>' +
       '<td><button type="button" class="rm" aria-label="Zeile entfernen">×</button></td>';
     tbody.appendChild(tr);
-    $(".rm", tr).addEventListener("click", () => { if (tbody.rows.length > 1) tr.remove(); updateArea(); });
+    $(".rm", tr).addEventListener("click", () => {
+      tr.remove();
+      if (!tbody.querySelector("tr:not(.ghost-tr)")) addRow(tbody, { qty: 1 });
+      ensureGhost(tbody);
+      updateArea();
+    });
     $$("input", tr).forEach((i) => i.addEventListener("input", updateArea));
+  }
+
+  // Eine ausgegraute Zeile am Ende, nur zur Anzeige (nicht anklickbar).
+  // Sie wird durch den Button „+ Element hinzufügen“ zu einer echten Zeile.
+  function ensureGhost(tbody) {
+    $$(".ghost-tr", tbody).forEach((r) => r.remove());
+    const tr = document.createElement("tr");
+    tr.className = "ghost-tr";
+    tr.setAttribute("aria-hidden", "true");
+    tr.innerHTML =
+      '<td><input type="number" class="qty" value="1" disabled></td>' +
+      '<td><input type="number" class="dim" placeholder="Breite cm" disabled></td>' +
+      '<td><input type="number" class="dim" placeholder="Höhe cm" disabled></td>' +
+      '<td><select disabled>' + BEREICH_OPTIONS.map((o) => '<option>' + o + '</option>').join("") + '</select></td>' +
+      '<td><select disabled>' + DEKOR_OPTIONS.map((o) => '<option>' + o + '</option>').join("") + '</select></td>' +
+      '<td></td>';
+    tbody.appendChild(tr);
   }
 
   function readRows() {
     const rows = [];
-    $$("#elemente tbody tr").forEach((tr) => {
+    $$("#elemente tbody tr:not(.ghost-tr)").forEach((tr) => {
       const qty = parseFloat($(".qty", tr).value) || 0;
       const w = parseFloat($(".w", tr).value) || 0;
       const h = parseFloat($(".h", tr).value) || 0;
@@ -245,7 +267,8 @@
     const tbody = $("#elemente tbody");
     if (!tbody) return;
     addRow(tbody, { qty: 1 });
-    $("#zeile-hinzufuegen").addEventListener("click", () => addRow(tbody, { qty: 1 }));
+    ensureGhost(tbody);
+    $("#zeile-hinzufuegen").addEventListener("click", () => { addRow(tbody, { qty: 1 }); ensureGhost(tbody); updateArea(); });
     $("#berechnen").addEventListener("click", calculate);
     updateArea();
   }

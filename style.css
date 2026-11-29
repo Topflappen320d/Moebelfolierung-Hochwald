@@ -208,3 +208,7 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 
 /* Buttons nebeneinander */
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0; }
+
+/* Ausgegraute Platzhalter-Zeile im Preisrechner (nur Anzeige) */
+.calc-table tr.ghost-tr { opacity: .45; pointer-events: none; }
+.calc-table tr.ghost-tr input, .calc-table tr.ghost-tr select { background: #f3f5f8; color: #8a939d; }
