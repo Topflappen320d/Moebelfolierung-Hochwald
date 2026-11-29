@@ -195,3 +195,6 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .ghost-row { display: grid; grid-template-columns: 70px 1fr 1fr auto; gap: 8px; align-items: center; width: 100%; background: transparent; border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; color: #A9B3BE; font: inherit; font-size: .95rem; text-align: left; cursor: pointer; margin-bottom: 6px; opacity: .75; }
 .ghost-row:hover, .ghost-row:focus-visible { opacity: 1; border-color: var(--blue); color: var(--blue-dark); }
 .ghost-add { font-weight: 600; white-space: nowrap; }
+
+/* Linien-Icons */
+.icon { width: 48px; height: 48px; color: var(--blue-dark); display: block; margin: 0 0 10px; }
