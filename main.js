@@ -1,0 +1,302 @@
+/* Möbelfolierung Hochwald – Skript
+   Keine externen Bibliotheken, kein Tracking.
+   Einzige externe Aufrufe: Routing/Geocoding (nur im Preisrechner, nach Klick)
+   und das Formular (Formulardienst). */
+
+(function () {
+  "use strict";
+
+  // ---------- Einstellungen ----------
+  const CONFIG = {
+    // Formulardienst: Web3Forms. Der Access Key ist für Formulare im Browser vorgesehen.
+    FORM_ENDPOINT: "https://api.web3forms.com/submit",
+    WEB3FORMS_KEY: "8228407a-d5ff-4ad3-a4cd-3da2a693748d",
+    // Kontakt-Mail für den Fallback (mailto)
+    CONTACT_MAIL: "info@moebelfolierung-hochwald.de",
+    // Startpunkt der Fahrt: Zum Kaisergarten 16, 54426 Neunkirchen (Hunsrück)
+    START: { lat: 49.74834, lon: 6.94230, label: "54426 Neunkirchen (Hunsrück)" },
+    // Preise
+    PRICE_FOIL_M2: 60,        // € pro m², pauschal, Verschnitt enthalten
+    PRICE_HOUR: 90,           // € pro Stunde Arbeitszeit
+    M2_PER_HOUR: 1.25,        // Leistung: ca. 10 m² pro 8-Stunden-Tag
+    HOURS_PER_DAY: 8,
+    PRICE_MATERIAL: 25,       // Verbrauchsmaterialpauschale
+    PRICE_ORDER: 20,          // Bestell- und Versandkostenpauschale
+    PRICE_KM: 0.70,           // € pro km, Hin- und Rückweg, pro Arbeitstag
+    PRICE_MINUTE: 0.75        // € pro Minute, Hin- und Rückweg, pro Arbeitstag
+  };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  // ---------- Hilfen für localStorage (immer mit try/catch) ----------
+  function storeGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+  function storeSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) { /* ignorieren */ } }
+
+  // ---------- Navigation (Mobil einklappbar) ----------
+  function initNav() {
+    const toggle = $(".nav-toggle");
+    const nav = $("#hauptnavigation");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  // ---------- Umschalter Mobil / PC ----------
+  function applyView(mode) {
+    document.body.classList.toggle("view-desktop", mode === "desktop");
+    const btn = $("#view-switch");
+    if (btn) {
+      btn.textContent = mode === "desktop" ? "Mobil-Ansicht" : "PC-Ansicht";
+      btn.setAttribute("aria-label", mode === "desktop" ? "Zur Mobil-Ansicht wechseln" : "Zur PC-Ansicht wechseln");
+    }
+  }
+  function initViewSwitch() {
+    const btn = $("#view-switch");
+    if (!btn) return;
+    const saved = storeGet("mfh-view");
+    applyView(saved === "desktop" ? "desktop" : "mobile");
+    btn.addEventListener("click", () => {
+      const next = document.body.classList.contains("view-desktop") ? "mobile" : "desktop";
+      storeSet("mfh-view", next);
+      applyView(next);
+    });
+  }
+
+  // ---------- Galerie-Lightbox ----------
+  function initLightbox() {
+    const links = $$("[data-lightbox]");
+    if (!links.length) return;
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML = '<button class="lb-close" aria-label="Schließen">×</button>' +
+      '<button class="lb-prev" aria-label="Zurück">‹</button>' +
+      '<img alt="">' +
+      '<button class="lb-next" aria-label="Weiter">›</button>';
+    document.body.appendChild(box);
+    const img = $("img", box);
+    let idx = 0;
+    function show(i) {
+      idx = (i + links.length) % links.length;
+      img.src = links[idx].href;
+      img.alt = links[idx].dataset.alt || "";
+    }
+    links.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); show(i); box.classList.add("open"); }));
+    $(".lb-close", box).addEventListener("click", () => box.classList.remove("open"));
+    $(".lb-prev", box).addEventListener("click", () => show(idx - 1));
+    $(".lb-next", box).addEventListener("click", () => show(idx + 1));
+    box.addEventListener("click", (e) => { if (e.target === box) box.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") box.classList.remove("open");
+      if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === "ArrowRight") show(idx + 1);
+    });
+  }
+
+  // ---------- Preisrechner ----------
+  const fmt = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+
+  function addRow(tbody, values) {
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td><label class="sr-only">Anzahl</label><input type="number" class="qty" min="1" step="1" value="' + (values.qty || 1) + '"></td>' +
+      '<td><label class="sr-only">Breite in cm</label><input type="number" class="dim w" min="1" step="1" placeholder="Breite cm" value="' + (values.w || "") + '"></td>' +
+      '<td><label class="sr-only">Höhe in cm</label><input type="number" class="dim h" min="1" step="1" placeholder="Höhe cm" value="' + (values.h || "") + '"></td>' +
+      '<td><button type="button" class="rm" aria-label="Zeile entfernen">×</button></td>';
+    tbody.appendChild(tr);
+    $(".rm", tr).addEventListener("click", () => { if (tbody.rows.length > 1) tr.remove(); updateArea(); });
+    $$("input", tr).forEach((i) => i.addEventListener("input", updateArea));
+  }
+
+  function readRows() {
+    const rows = [];
+    $$("#elemente tbody tr").forEach((tr) => {
+      const qty = parseFloat($(".qty", tr).value) || 0;
+      const w = parseFloat($(".w", tr).value) || 0;
+      const h = parseFloat($(".h", tr).value) || 0;
+      rows.push({ qty, w, h, m2: (qty * w * h) / 10000 });
+    });
+    return rows;
+  }
+
+  function updateArea() {
+    const rows = readRows();
+    const area = rows.reduce((s, r) => s + r.m2, 0);
+    const el = $("#flaeche-anzeige");
+    if (el) el.textContent = area.toFixed(2).replace(".", ",") + " m²";
+    return area;
+  }
+
+  async function geocode(query) {
+    const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q=" + encodeURIComponent(query);
+    const res = await fetch(url, { headers: { "Accept": "application/json" } });
+    if (!res.ok) throw new Error("geocode");
+    const data = await res.json();
+    if (!data.length) throw new Error("nicht gefunden");
+    return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+  }
+
+  async function route(from, to) {
+    const url = "https://router.project-osrm.org/route/v1/driving/" +
+      from.lon + "," + from.lat + ";" + to.lon + "," + to.lat + "?overview=false";
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("route");
+    const data = await res.json();
+    if (!data.routes || !data.routes.length) throw new Error("keine Route");
+    return { km: data.routes[0].distance / 1000, min: data.routes[0].duration / 60 };
+  }
+
+  function calcCosts(area, travel) {
+    const hours = area / CONFIG.M2_PER_HOUR;
+    const days = area > 0 ? Math.max(1, Math.ceil(hours / CONFIG.HOURS_PER_DAY)) : 0;
+    const foil = area * CONFIG.PRICE_FOIL_M2;
+    const labour = hours * CONFIG.PRICE_HOUR;
+    const material = area > 0 ? CONFIG.PRICE_MATERIAL : 0;
+    const order = area > 0 ? CONFIG.PRICE_ORDER : 0;
+    let travelKm = 0, travelMin = 0, travelCost = 0;
+    if (travel && area > 0) {
+      travelKm = 2 * travel.km * days;      // Hin- und Rückweg je Arbeitstag
+      travelMin = 2 * travel.min * days;
+      travelCost = travelKm * CONFIG.PRICE_KM + travelMin * CONFIG.PRICE_MINUTE;
+    }
+    const total = foil + labour + material + order + travelCost;
+    return { area, hours, days, foil, labour, material, order, travelKm, travelMin, travelCost, total };
+  }
+
+  function renderResult(c, travelNote) {
+    const out = $("#ergebnis");
+    if (!out) return;
+    const rows = [
+      ["Folie (" + c.area.toFixed(2).replace(".", ",") + " m² × " + CONFIG.PRICE_FOIL_M2 + " €, Verschnitt inklusive)", c.foil],
+      ["Arbeitszeit (ca. " + c.hours.toFixed(1).replace(".", ",") + " Std. × " + CONFIG.PRICE_HOUR + " €)", c.labour],
+      ["Verbrauchsmaterialpauschale", c.material],
+      ["Bestell- und Versandkostenpauschale", c.order],
+      ["Fahrtkosten (" + c.days + " Arbeitstag(e), ca. " + Math.round(c.travelKm) + " km / " + Math.round(c.travelMin) + " Min.)", c.travelCost]
+    ];
+    let html = '<table>';
+    rows.forEach(([label, val]) => { html += '<tr><td>' + label + '</td><td class="amount">' + fmt(val) + '</td></tr>'; });
+    html += '<tr class="total"><td>Geschätzter Gesamtbetrag</td><td class="amount">' + fmt(c.total) + '</td></tr></table>';
+    html += '<p class="hint" style="margin-top:12px">Unverbindliche Schätzung. Alle Preise netto; als Kleinunternehmer wird keine Umsatzsteuer ausgewiesen. Der endgültige Preis ergibt sich nach Besichtigung bzw. Aufmaß.</p>';
+    if (travelNote) html += '<p class="hint">' + travelNote + '</p>';
+    out.innerHTML = html;
+    out.hidden = false;
+    $("#anfrage-zusammenfassung").value = buildSummary(c);
+  }
+
+  function buildSummary(c) {
+    const rows = readRows().filter((r) => r.m2 > 0);
+    let s = "PREISRICHTUNG (unverbindliche Schätzung)\n";
+    s += "Elemente:\n";
+    rows.forEach((r) => { s += "- " + r.qty + " × " + r.w + " × " + r.h + " cm (" + r.m2.toFixed(3).replace(".", ",") + " m²)\n"; });
+    s += "Gesamtfläche: " + c.area.toFixed(2).replace(".", ",") + " m²\n";
+    s += "Folie: " + fmt(c.foil) + "\nArbeitszeit: " + fmt(c.labour) + "\nMaterial: " + fmt(c.material) + "\nVersand/Bestellung: " + fmt(c.order) + "\nFahrt: " + fmt(c.travelCost) + "\nGesamt (geschätzt): " + fmt(c.total) + "\n";
+    return s;
+  }
+
+  async function calculate(e) {
+    if (e) e.preventDefault();
+    const area = updateArea();
+    const errBox = $("#rechner-fehler");
+    errBox.textContent = "";
+    if (area <= 0) { errBox.textContent = "Bitte mindestens ein Element mit Breite und Höhe eingeben."; return; }
+    const address = ($("#adresse-ort").value || "").trim();
+    const btn = $("#berechnen");
+    btn.disabled = true; btn.textContent = "Berechne …";
+    let travel = null, note = "";
+    if (address.length >= 3) {
+      try {
+        const to = await geocode(address);
+        travel = await route(CONFIG.START, to);
+      } catch (err) {
+        note = "Die Fahrtstrecke konnte nicht automatisch ermittelt werden. Die Fahrtkosten sind daher nicht enthalten. Ich nenne sie dir gern in der Anfrage.";
+      }
+    } else {
+      note = "Ohne Ort wird die Fahrt nicht berechnet. Gib den Ort ein, damit die Fahrtkosten enthalten sind.";
+    }
+    const c = calcCosts(area, travel);
+    renderResult(c, note);
+    btn.disabled = false; btn.textContent = "Preisrichtung berechnen";
+    $("#ergebnis").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function initCalculator() {
+    const tbody = $("#elemente tbody");
+    if (!tbody) return;
+    addRow(tbody, { qty: 1 });
+    $("#zeile-hinzufuegen").addEventListener("click", () => addRow(tbody, { qty: 1 }));
+    $("#berechnen").addEventListener("click", calculate);
+    updateArea();
+  }
+
+  // ---------- Formulare ----------
+  function setStatus(form, text, ok) {
+    const s = $(".form-status", form);
+    if (!s) return;
+    s.textContent = text;
+    s.className = "form-status " + (ok ? "" : "error");
+  }
+
+  function initForms() {
+    $$("form[data-form]").forEach((form) => {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const agb = $("input[name=agb]", form);
+        if (agb && !agb.checked) { setStatus(form, "Bitte stimme den AGB zu, bevor du die Anfrage absendest.", false); return; }
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        const data = new FormData(form);
+        const endpoint = form.dataset.endpoint || CONFIG.FORM_ENDPOINT;
+        const usesWeb3Forms = endpoint.indexOf("web3forms.com") !== -1;
+        if (usesWeb3Forms) {
+          data.append("access_key", CONFIG.WEB3FORMS_KEY);
+          data.append("subject", data.get("betreff") || "Anfrage über die Website");
+          data.append("from_name", "Möbelfolierung Hochwald Website");
+        }
+
+        // Fallback: kein Formulardienst eingetragen -> Mail-Programm öffnen
+        if (!usesWeb3Forms && endpoint.indexOf("PLATZHALTER") !== -1) {
+          const subject = encodeURIComponent(data.get("betreff") || "Anfrage über die Website");
+          let body = "";
+          for (const [k, v] of data.entries()) { if (k !== "betreff" && k !== "agb") body += k + ": " + v + "\n"; }
+          body += "\nAGB akzeptiert: ja\n";
+          window.location.href = "mailto:" + CONFIG.CONTACT_MAIL + "?subject=" + subject + "&body=" + encodeURIComponent(body);
+          setStatus(form, "Dein Mail-Programm öffnet sich mit der Anfrage. Falls nicht, schreib direkt an " + CONFIG.CONTACT_MAIL + ".", true);
+          return;
+        }
+
+        const btn = $("button[type=submit]", form);
+        btn.disabled = true;
+        setStatus(form, "Wird gesendet …", true);
+        try {
+          const res = await fetch(endpoint, { method: "POST", body: data, headers: { "Accept": "application/json" } });
+          if (res.ok) {
+            form.reset();
+            setStatus(form, "Danke! Deine Anfrage ist angekommen. Ich melde mich zeitnah bei dir.", true);
+          } else {
+            setStatus(form, "Das hat leider nicht geklappt. Bitte schreib direkt an " + CONFIG.CONTACT_MAIL + ".", false);
+          }
+        } catch (err) {
+          setStatus(form, "Verbindung fehlgeschlagen. Bitte schreib direkt an " + CONFIG.CONTACT_MAIL + ".", false);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+
+  // ---------- Start ----------
+  document.addEventListener("DOMContentLoaded", () => {
+    initNav();
+    initViewSwitch();
+    initLightbox();
+    initCalculator();
+    initForms();
+    const y = $("#jahr");
+    if (y) y.textContent = new Date().getFullYear();
+  });
+})();

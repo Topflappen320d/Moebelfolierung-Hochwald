@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preisrechner – Preisrichtung für Folierung | Möbelfolierung Hochwald</title>
+<meta name="description" content="Unverbindliche Preisrichtung für Küchen-, Möbel- und Wandfolierung in Neunkirchen (Hunsrück), 54426. Einfach Maße eingeben und Anfrage senden.">
+<link rel="canonical" href="https://moebelfolierung-hochwald.de/preisrechner.html">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Startseite Möbelfolierung Hochwald">
+      <img src="logo.png" alt="Möbelfolierung Hochwald, by Ch. Schroeder" width="132" height="46">
+    </a>
+    <button class="view-switch" id="view-switch" type="button">PC-Ansicht</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">Menü</button>
+    <nav id="hauptnavigation" class="nav" aria-label="Hauptnavigation">
+      <a href="index.html">Start</a>
+      <a href="ueber-mich.html">Über mich</a>
+      <a href="leistungen.html">Leistungen</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="kollektion.html">Kollektion</a>
+      <a href="vorher-nachher.html">Vorher-Nachher</a>
+      <a href="preisrechner.html" aria-current="page">Preisrechner</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <h1>Preisrechner</h1>
+      <p class="lead">Gib deine Elemente mit Anzahl und Maßen ein. Du bekommst eine <strong>unverbindliche Preisrichtung</strong>. Den genauen Preis nenne ich dir nach einem Aufmaß.</p>
+
+      <form data-form="anfrage" novalidate>
+        <h2>1. Elemente</h2>
+        <p class="hint">Maße in Zentimetern. Beispiel: 5 × 50 × 50 cm und 2 × 10 × 60 cm. Ein Element ist eine Fläche, zum Beispiel eine Front, eine Tür oder eine Wandfläche.</p>
+
+        <div style="overflow-x:auto">
+          <table class="calc-table" id="elemente">
+            <thead>
+              <tr><th>Anzahl</th><th>Breite (cm)</th><th>Höhe (cm)</th><th><span class="sr-only">Entfernen</span></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p><button type="button" class="btn ghost" id="zeile-hinzufuegen">+ Element hinzufügen</button>
+           <span class="muted" style="margin-left:10px">Gesamtfläche: <strong id="flaeche-anzeige">0,00 m²</strong></span></p>
+
+        <h2>2. Ort</h2>
+        <div class="field">
+          <label for="adresse-ort">Adresse oder Ort des Projekts</label>
+          <input type="text" id="adresse-ort" name="adresse" autocomplete="street-address" placeholder="z. B. Hauptstraße 1, 54292 Trier">
+          <p class="hint">Damit kann ich die Fahrtkosten berechnen. Die Adresse wird nur für die Routenberechnung verwendet.</p>
+        </div>
+
+        <p><button type="button" class="btn" id="berechnen">Preisrichtung berechnen</button></p>
+        <p class="error" id="rechner-fehler" role="alert"></p>
+
+        <div class="result" id="ergebnis" hidden></div>
+
+        <h2>3. Anfrage senden</h2>
+        <p>Sende mir die Anfrage. Ich melde mich mit einem Terminvorschlag.</p>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="telefon">Telefon (optional)</label>
+          <input type="tel" id="telefon" name="telefon" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="nachricht">Wunsch und Hinweise (optional)</label>
+          <textarea id="nachricht" name="nachricht" rows="4" placeholder="Zum Beispiel Stil, Dekor oder Wunschtermin"></textarea>
+        </div>
+
+        <input type="hidden" name="betreff" value="Anfrage Preisrichtung über die Website">
+        <input type="hidden" id="anfrage-zusammenfassung" name="preisrichtung" value="">
+
+        <div class="field check">
+          <input type="checkbox" id="agb" name="agb" required>
+          <label for="agb" style="font-weight:400">Ich habe die <a href="agb.html" target="_blank" rel="noopener">AGB</a> gelesen und akzeptiere sie. Die AGB werden mit der Anfrage mitgeschickt. Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis genommen.</label>
+        </div>
+
+        <p><button type="submit" class="btn">Anfrage senden</button></p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="notice warn" style="margin-top:28px">
+        <strong>Hinweis:</strong> Die Preisrichtung ist unverbindlich und ersetzt kein Angebot. Maßgeblich ist das Angebot nach Aufmaß und Besichtigung. Die Berechnung setzt voraus, dass der Untergrund für die Folierung geeignet ist.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>Möbelfolierung Hochwald</strong><br>
+      Zum Kaisergarten 16<br>
+      54426 Neunkirchen (Hunsrück)<br>
+      <a href="mailto:info@moebelfolierung-hochwald.de">info@moebelfolierung-hochwald.de</a><br>
+      <a href="tel:+4915121994981">+49 (0)151 21 99 49 81</a>
+    </div>
+    <div class="footer-links">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="agb.html">AGB</a>
+    </div>
+    <div class="muted" style="color:#AEB8C4">© <span id="jahr">2026</span> Möbelfolierung Hochwald.</div>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
