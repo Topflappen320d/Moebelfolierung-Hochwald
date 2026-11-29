@@ -47,7 +47,7 @@ p { margin: 0 0 1em; }
   backdrop-filter: blur(6px);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
-.brand img { height: 46px; width: auto; }
+.brand img { height: 64px; width: auto; }
 .nav-toggle {
   display: none; background: none; border: 1px solid var(--line); border-radius: 8px;
   padding: 8px 12px; font: inherit; color: var(--ink); cursor: pointer;
@@ -175,7 +175,7 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   .nav.open { display: flex; }
   .nav a { padding: 10px 2px; border-bottom: 1px solid var(--line); }
   .header-inner { flex-wrap: wrap; padding: 10px 0; }
-  .brand img { height: 40px; }
+  .brand img { height: 52px; }
   .calc-table .dim, .calc-table .qty { width: 72px; }
   .calc-table td, .calc-table th { font-size: .95rem; }
 }
@@ -184,3 +184,8 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* WhatsApp-Button im WhatsApp-Design */
+.btn-wa { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: #fff; border: 2px solid #25D366; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+.btn-wa:hover { background: #1EBE5A; border-color: #1EBE5A; color: #fff; }
+.btn-wa svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }

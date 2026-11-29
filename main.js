@@ -179,10 +179,13 @@
       ["Bestell- und Versandkostenpauschale", c.order],
       ["Fahrtkosten (" + c.days + " Arbeitstag(e), ca. " + Math.round(c.travelKm) + " km / " + Math.round(c.travelMin) + " Min.)", c.travelCost]
     ];
-    let html = '<table>';
-    rows.forEach(([label, val]) => { html += '<tr><td>' + label + '</td><td class="amount">' + fmt(val) + '</td></tr>'; });
-    html += '<tr class="total"><td>Geschätzter Gesamtbetrag</td><td class="amount">' + fmt(c.total) + '</td></tr></table>';
-    html += '<p class="hint" style="margin-top:12px">Unverbindliche Schätzung. Alle Preise netto; als Kleinunternehmer wird keine Umsatzsteuer ausgewiesen. Der endgültige Preis ergibt sich nach Besichtigung bzw. Aufmaß.</p>';
+    // Kunde sieht nur eine grobe Preisrichtung, keine Kalkulation.
+    // Die Aufschlüsselung geht unten in die Anfrage an dich (verstecktes Feld).
+    const rounded = Math.round(c.total / 10) * 10;
+    let html = '<p style="margin:0 0 6px;font-size:.95rem;color:var(--ink-soft)">Grobe Preisrichtung</p>';
+    html += '<p style="margin:0 0 12px;font-size:1.9rem;font-weight:700;color:var(--blue-dark)">ca. ' + rounded.toLocaleString("de-DE") + ' €</p>';
+    html += '<div class="notice warn" style="margin:0 0 10px"><strong>Wichtig:</strong> Ein verbindlicher Preis kann erst nach Sichtung des Objektes vereinbart werden. Der Betrag ist eine unverbindliche, grobe Richtung.</div>';
+    html += '<p class="hint">Die Angabe enthält Material, Arbeitszeit, Pauschalen und Fahrt. Netto, ohne Umsatzsteuer (Kleinunternehmer).</p>';
     if (travelNote) html += '<p class="hint">' + travelNote + '</p>';
     out.innerHTML = html;
     out.hidden = false;
