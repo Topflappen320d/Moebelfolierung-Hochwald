@@ -47,7 +47,7 @@ p { margin: 0 0 1em; }
   backdrop-filter: blur(6px);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
-.brand img { height: 124px; width: auto; }
+.brand img { height: 172px; width: auto; }
 .nav-toggle {
   display: none; background: none; border: 1px solid var(--line); border-radius: 8px;
   padding: 8px 12px; font: inherit; color: var(--ink); cursor: pointer;
@@ -175,7 +175,7 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   .nav.open { display: flex; }
   .nav a { padding: 10px 2px; border-bottom: 1px solid var(--line); }
   .header-inner { flex-wrap: wrap; padding: 10px 0; }
-  .brand img { height: 96px; }
+  .brand img { height: 120px; }
   .calc-table .dim, .calc-table .qty { width: 72px; }
   .calc-table td, .calc-table th { font-size: .95rem; }
 }
