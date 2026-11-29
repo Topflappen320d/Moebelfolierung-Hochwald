@@ -99,6 +99,10 @@
   }
 
   // ---------- Preisrechner ----------
+  // Auswahl für den Kunden (hat keinen Einfluss auf den Preis, nur Orientierung)
+  const BEREICH_OPTIONS = ["Möbelfront", "Arbeitsplatte", "Wand", "Küche (ganze Zeile)", "Badezimmer", "Möbelstück (sonstiges)", "Sonstiges"];
+  const DEKOR_OPTIONS = ["Noch offen", "Holz", "Stein", "Textil", "Unifarben", "Stahl & Metall", "Organisch", "Glitzer"];
+
   const fmt = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
   function addRow(tbody, values) {
@@ -107,6 +111,8 @@
       '<td><label class="sr-only">Anzahl</label><input type="number" class="qty" min="1" step="1" value="' + (values.qty || 1) + '"></td>' +
       '<td><label class="sr-only">Breite in cm</label><input type="number" class="dim w" min="1" step="1" placeholder="Breite cm" value="' + (values.w || "") + '"></td>' +
       '<td><label class="sr-only">Höhe in cm</label><input type="number" class="dim h" min="1" step="1" placeholder="Höhe cm" value="' + (values.h || "") + '"></td>' +
+      '<td><label class="sr-only">Bereich</label><select class="bereich">' + BEREICH_OPTIONS.map((o) => '<option value="' + o + '">' + o + '</option>').join("") + '</select></td>' +
+      '<td><label class="sr-only">Dekor-Kategorie</label><select class="dekor">' + DEKOR_OPTIONS.map((o) => '<option value="' + o + '">' + o + '</option>').join("") + '</select></td>' +
       '<td><button type="button" class="rm" aria-label="Zeile entfernen">×</button></td>';
     tbody.appendChild(tr);
     $(".rm", tr).addEventListener("click", () => { if (tbody.rows.length > 1) tr.remove(); updateArea(); });
@@ -119,7 +125,9 @@
       const qty = parseFloat($(".qty", tr).value) || 0;
       const w = parseFloat($(".w", tr).value) || 0;
       const h = parseFloat($(".h", tr).value) || 0;
-      rows.push({ qty, w, h, m2: (qty * w * h) / 10000 });
+      const bereich = $(".bereich", tr) ? $(".bereich", tr).value : "";
+      const dekor = $(".dekor", tr) ? $(".dekor", tr).value : "";
+      rows.push({ qty, w, h, bereich, dekor, m2: (qty * w * h) / 10000 });
     });
     return rows;
   }
@@ -196,7 +204,7 @@
     const rows = readRows().filter((r) => r.m2 > 0);
     let s = "PREISRICHTUNG (unverbindliche Schätzung)\n";
     s += "Elemente:\n";
-    rows.forEach((r) => { s += "- " + r.qty + " × " + r.w + " × " + r.h + " cm (" + r.m2.toFixed(3).replace(".", ",") + " m²)\n"; });
+    rows.forEach((r) => { s += "- " + r.qty + " × " + r.w + " × " + r.h + " cm (" + r.m2.toFixed(3).replace(".", ",") + " m²) | Bereich: " + r.bereich + " | Dekor-Kategorie: " + r.dekor + "\n"; });
     s += "Gesamtfläche: " + c.area.toFixed(2).replace(".", ",") + " m²\n";
     s += "Folie: " + fmt(c.foil) + "\nArbeitszeit: " + fmt(c.labour) + "\nMaterial: " + fmt(c.material) + "\nVersand/Bestellung: " + fmt(c.order) + "\nFahrt: " + fmt(c.travelCost) + "\nGesamt (geschätzt): " + fmt(c.total) + "\n";
     return s;
