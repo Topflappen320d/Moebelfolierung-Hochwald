@@ -132,8 +132,9 @@
     return area;
   }
 
-  async function geocode(query) {
-    const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q=" + encodeURIComponent(query);
+  async function geocode(addr) {
+    const params = new URLSearchParams({ format: "json", limit: "1", countrycodes: "de", street: addr.street, postalcode: addr.plz, city: addr.ort });
+    const url = "https://nominatim.openstreetmap.org/search?" + params.toString();
     const res = await fetch(url, { headers: { "Accept": "application/json" } });
     if (!res.ok) throw new Error("geocode");
     const data = await res.json();
@@ -204,19 +205,24 @@
     const errBox = $("#rechner-fehler");
     errBox.textContent = "";
     if (area <= 0) { errBox.textContent = "Bitte mindestens ein Element mit Breite und Höhe eingeben."; return; }
-    const address = ($("#adresse-ort").value || "").trim();
+    const addr = {
+      street: ($("#strasse").value || "").trim(),
+      plz: ($("#plz").value || "").trim(),
+      ort: ($("#ort").value || "").trim()
+    };
+    const addrComplete = addr.street.length >= 3 && /^\d{5}$/.test(addr.plz) && addr.ort.length >= 2;
     const btn = $("#berechnen");
     btn.disabled = true; btn.textContent = "Berechne …";
     let travel = null, note = "";
-    if (address.length >= 3) {
+    if (addrComplete) {
       try {
-        const to = await geocode(address);
+        const to = await geocode(addr);
         travel = await route(CONFIG.START, to);
       } catch (err) {
         note = "Die Fahrtstrecke konnte nicht automatisch ermittelt werden. Die Fahrtkosten sind daher nicht enthalten. Ich nenne sie dir gern in der Anfrage.";
       }
     } else {
-      note = "Ohne Ort wird die Fahrt nicht berechnet. Gib den Ort ein, damit die Fahrtkosten enthalten sind.";
+      note = "Bitte Straße und Hausnummer, PLZ und Ort vollständig eingeben. Nur dann lässt sich die Fahrtstrecke richtig berechnen.";
     }
     const c = calcCosts(area, travel);
     renderResult(c, note);

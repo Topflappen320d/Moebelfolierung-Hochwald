@@ -51,9 +51,15 @@
         <div>
           <h2 style="margin-top:0">Anfrage senden</h2>
           <form data-form="kontakt" novalidate>
-            <div class="field">
-              <label for="k-name">Name</label>
-              <input type="text" id="k-name" name="name" autocomplete="name" required>
+            <div class="grid cols-2">
+              <div class="field">
+                <label for="k-vorname">Vorname</label>
+                <input type="text" id="k-vorname" name="vorname" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="k-nachname">Nachname</label>
+                <input type="text" id="k-nachname" name="nachname" autocomplete="family-name" required>
+              </div>
             </div>
             <div class="field">
               <label for="k-email">E-Mail</label>
@@ -73,6 +79,7 @@
               <label for="k-agb" style="font-weight:400">Ich habe die <a href="agb.html" target="_blank" rel="noopener">AGB</a> gelesen und akzeptiere sie. Hinweise zum Datenschutz finden sich in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</label>
             </div>
             <p><button type="submit" class="btn">Anfrage senden</button></p>
+            <p class="hint" style="margin-top:10px">Lieber direkt schreiben? <a class="btn ghost" href="https://wa.me/4915121994981" target="_blank" rel="noopener">Per WhatsApp schreiben</a></p>
             <p class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>

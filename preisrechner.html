@@ -54,10 +54,20 @@
 
         <h2>2. Ort</h2>
         <div class="field">
-          <label for="adresse-ort">Adresse oder Ort des Projekts</label>
-          <input type="text" id="adresse-ort" name="adresse" autocomplete="street-address" placeholder="z. B. Hauptstraße 1, 54292 Trier">
-          <p class="hint">Damit kann ich die Fahrtkosten berechnen. Die Adresse wird nur für die Routenberechnung verwendet.</p>
+          <label for="strasse">Straße und Hausnummer</label>
+          <input type="text" id="strasse" name="strasse" autocomplete="street-address" placeholder="z. B. Hauptstraße 12" required>
         </div>
+        <div class="grid cols-2">
+          <div class="field">
+            <label for="plz">PLZ</label>
+            <input type="text" id="plz" name="plz" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="z. B. 54292" required>
+          </div>
+          <div class="field">
+            <label for="ort">Ort</label>
+            <input type="text" id="ort" name="ort" autocomplete="address-level2" placeholder="z. B. Trier" required>
+          </div>
+        </div>
+        <p class="hint">Diese drei Angaben brauche ich für die Fahrtstrecke. Bitte alle drei vollständig eintragen, sonst stimmt die Kilometerzahl nicht.</p>
 
         <p><button type="button" class="btn" id="berechnen">Preisrichtung berechnen</button></p>
         <p class="error" id="rechner-fehler" role="alert"></p>
@@ -67,9 +77,15 @@
         <h2>3. Anfrage senden</h2>
         <p>Sende mir die Anfrage. Ich melde mich mit einem Terminvorschlag.</p>
 
-        <div class="field">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
+        <div class="grid cols-2">
+          <div class="field">
+            <label for="vorname">Vorname</label>
+            <input type="text" id="vorname" name="vorname" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="nachname">Nachname</label>
+            <input type="text" id="nachname" name="nachname" autocomplete="family-name" required>
+          </div>
         </div>
         <div class="field">
           <label for="email">E-Mail</label>
@@ -93,6 +109,7 @@
         </div>
 
         <p><button type="submit" class="btn">Anfrage senden</button></p>
+        <p class="hint" style="margin-top:10px">Lieber direkt schreiben? <a class="btn ghost" href="https://wa.me/4915121994981" target="_blank" rel="noopener">Per WhatsApp schreiben</a></p>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
 
