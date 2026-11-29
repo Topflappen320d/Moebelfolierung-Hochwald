@@ -212,3 +212,6 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 /* Ausgegraute Platzhalter-Zeile im Preisrechner (nur Anzeige) */
 .calc-table tr.ghost-tr { opacity: .45; pointer-events: none; }
 .calc-table tr.ghost-tr input, .calc-table tr.ghost-tr select { background: #f3f5f8; color: #8a939d; }
+
+/* Umschalter etwas weiter vom Rand weg (mobil) */
+@media (max-width: 719px) { .view-switch { margin: 0 14px 0 auto; } }
