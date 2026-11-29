@@ -189,3 +189,9 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .btn-wa { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: #fff; border: 2px solid #25D366; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; }
 .btn-wa:hover { background: #1EBE5A; border-color: #1EBE5A; color: #fff; }
 .btn-wa svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+/* Platzhalter-Zeilen im Preisrechner */
+.ghost-wrap { margin: -2px 0 12px; }
+.ghost-row { display: grid; grid-template-columns: 70px 1fr 1fr auto; gap: 8px; align-items: center; width: 100%; background: transparent; border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; color: #A9B3BE; font: inherit; font-size: .95rem; text-align: left; cursor: pointer; margin-bottom: 6px; opacity: .75; }
+.ghost-row:hover, .ghost-row:focus-visible { opacity: 1; border-color: var(--blue); color: var(--blue-dark); }
+.ghost-add { font-weight: 600; white-space: nowrap; }

@@ -237,9 +237,46 @@
     const tbody = $("#elemente tbody");
     if (!tbody) return;
     addRow(tbody, { qty: 1 });
+    // Zwei ausgegraute Platzhalter-Zeilen zeigen: hier können weitere Elemente hinzugefügt werden.
+    const table = $("#elemente");
+    const ghostWrap = document.createElement("div");
+    ghostWrap.className = "ghost-wrap";
+    for (let i = 0; i < 2; i++) {
+      const g = document.createElement("button");
+      g.type = "button";
+      g.className = "ghost-row";
+      g.setAttribute("aria-label", "Weiteres Element hinzufügen");
+      g.innerHTML = '<span>1 ×</span><span>Breite cm</span><span>Höhe cm</span><span class="ghost-add">+ hinzufügen</span>';
+      g.addEventListener("click", () => { addRow(tbody, { qty: 1 }); g.remove(); updateArea(); });
+      ghostWrap.appendChild(g);
+    }
+    table.insertAdjacentElement("afterend", ghostWrap);
     $("#zeile-hinzufuegen").addEventListener("click", () => addRow(tbody, { qty: 1 }));
     $("#berechnen").addEventListener("click", calculate);
     updateArea();
+  }
+
+  // ---------- Bilder vor dem Versand verkleinern ----------
+  function resizeImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((blob) => {
+          if (!blob) { reject(new Error("blob")); return; }
+          const name = (file.name || "foto").replace(/\.[^.]+$/, "") + ".jpg";
+          resolve(new File([blob], name, { type: "image/jpeg" }));
+        }, "image/jpeg", 0.82);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("nicht lesbar")); };
+      img.src = url;
+    });
   }
 
   // ---------- Formulare ----------
@@ -259,6 +296,14 @@
         if (!form.checkValidity()) { form.reportValidity(); return; }
 
         const data = new FormData(form);
+        // Fotos vor dem Versand verkleinern (spart Datenvolumen)
+        const photoInput = $("input[type=file][name=fotos]", form);
+        data.delete("fotos");
+        if (photoInput && photoInput.files && photoInput.files.length) {
+          for (const f of Array.from(photoInput.files).slice(0, 8)) {
+            try { data.append("fotos", await resizeImage(f)); } catch (err) { data.append("fotos", f); }
+          }
+        }
         const endpoint = form.dataset.endpoint || CONFIG.FORM_ENDPOINT;
         const usesWeb3Forms = endpoint.indexOf("web3forms.com") !== -1;
         if (usesWeb3Forms) {
