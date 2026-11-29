@@ -53,18 +53,18 @@
 
         <h2>2. Ort</h2>
         <div class="field">
-          <label for="strasse">Straße und Hausnummer</label>
+          <label for="strasse">Straße und Hausnummer *</label>
           <input type="text" id="strasse" name="strasse" autocomplete="street-address" placeholder="z. B. Hauptstraße 12" required>
         </div>
         <div class="field">
-          <label for="ort">Ort</label>
+          <label for="ort">Ort *</label>
           <input type="text" id="ort" name="ort" autocomplete="address-level2" placeholder="z. B. Trier" required>
         </div>
         <div class="field">
-          <label for="plz">Postleitzahl</label>
+          <label for="plz">Postleitzahl *</label>
           <input type="text" id="plz" name="plz" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="z. B. 54292" required>
         </div>
-        <p class="hint">Diese drei Angaben brauche ich für die Fahrtstrecke. Bitte alle drei vollständig eintragen, sonst stimmt die Kilometerzahl nicht.</p>
+        <p class="hint">Diese drei Angaben brauche ich für die Fahrtstrecke. Alle drei Felder sind Pflichtfelder.</p>
 
         <p><button type="button" class="btn" id="berechnen">Preisrichtung berechnen</button></p>
         <p class="error" id="rechner-fehler" role="alert"></p>
@@ -83,6 +83,10 @@
             <label for="nachname">Nachname</label>
             <input type="text" id="nachname" name="nachname" autocomplete="family-name" required>
           </div>
+        </div>
+        <div class="field">
+          <label for="firma">Firma (optional)</label>
+          <input type="text" id="firma" name="firma" autocomplete="organization">
         </div>
         <div class="field">
           <label for="email">E-Mail</label>
@@ -128,6 +132,7 @@
       <strong>Möbelfolierung Hochwald</strong><br>
       Zum Kaisergarten 16<br>
       54426 Neunkirchen (Hunsrück)<br>
+      Geschäftsführer: Christophe Schroeder<br>
       <a href="mailto:info@moebelfolierung-hochwald.com">info@moebelfolierung-hochwald.com</a><br>
       <a href="tel:+4915121994981">+49 (0)151 21 99 49 81</a>
     </div>

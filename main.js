@@ -100,7 +100,7 @@
 
   // ---------- Preisrechner ----------
   // Auswahl für den Kunden (hat keinen Einfluss auf den Preis, nur Orientierung)
-  const BEREICH_OPTIONS = ["Möbelfront", "Arbeitsplatte", "Wand", "Küche (ganze Zeile)", "Badezimmer", "Möbelstück (sonstiges)", "Sonstiges"];
+  const BEREICH_OPTIONS = ["Möbelfront", "Arbeitsplatte", "Wand", "Küche", "Badezimmer", "Fliesen", "Sichtschutz"];
   const DEKOR_OPTIONS = ["Noch offen", "Holz", "Stein", "Textil", "Unifarben", "Stahl & Metall", "Organisch", "Glitzer"];
 
   const fmt = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
