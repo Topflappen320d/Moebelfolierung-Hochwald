@@ -1,6 +1,6 @@
 /* Möbelfolierung Hochwald – Skript
    Keine externen Bibliotheken, kein Tracking.
-   Einzige externe Aufrufe: Routing/Geocoding (nur im Preisrechner, nach Klick)
+   Einzige externe Aufrufe: Routing/Geocoding (nur im Kalkulator, nach Klick)
    und das Formular (Formulardienst). */
 
 (function () {
@@ -98,7 +98,7 @@
     });
   }
 
-  // ---------- Preisrechner ----------
+  // ---------- Kalkulator ----------
   // Auswahl für den Kunden (hat keinen Einfluss auf den Preis, nur Orientierung)
   const BEREICH_OPTIONS = ["Möbelfront", "Arbeitsplatte", "Wand", "Küche", "Badezimmer", "Fliesen", "Sichtschutz (Fenster)"];
   const DEKOR_OPTIONS = ["Noch offen", "Holz", "Stein", "Textil", "Unifarben", "Stahl & Metall", "Organisch"];
@@ -259,7 +259,7 @@
     }
     const c = calcCosts(area, travel);
     renderResult(c, note);
-    btn.disabled = false; btn.textContent = "Preisrichtung berechnen";
+    btn.disabled = false; btn.textContent = "Preis kalkulieren";
     $("#ergebnis").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
