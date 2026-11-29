@@ -237,20 +237,6 @@
     const tbody = $("#elemente tbody");
     if (!tbody) return;
     addRow(tbody, { qty: 1 });
-    // Zwei ausgegraute Platzhalter-Zeilen zeigen: hier können weitere Elemente hinzugefügt werden.
-    const table = $("#elemente");
-    const ghostWrap = document.createElement("div");
-    ghostWrap.className = "ghost-wrap";
-    for (let i = 0; i < 2; i++) {
-      const g = document.createElement("button");
-      g.type = "button";
-      g.className = "ghost-row";
-      g.setAttribute("aria-label", "Weiteres Element hinzufügen");
-      g.innerHTML = '<span>1 ×</span><span>Breite cm</span><span>Höhe cm</span><span class="ghost-add">+ hinzufügen</span>';
-      g.addEventListener("click", () => { addRow(tbody, { qty: 1 }); g.remove(); updateArea(); });
-      ghostWrap.appendChild(g);
-    }
-    table.insertAdjacentElement("afterend", ghostWrap);
     $("#zeile-hinzufuegen").addEventListener("click", () => addRow(tbody, { qty: 1 }));
     $("#berechnen").addEventListener("click", calculate);
     updateArea();
