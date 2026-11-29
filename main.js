@@ -12,7 +12,7 @@
     FORM_ENDPOINT: "https://api.web3forms.com/submit",
     WEB3FORMS_KEY: "8228407a-d5ff-4ad3-a4cd-3da2a693748d",
     // Kontakt-Mail für den Fallback (mailto)
-    CONTACT_MAIL: "info@moebelfolierung-hochwald.de",
+    CONTACT_MAIL: "info@moebelfolierung-hochwald.com",
     // Startpunkt der Fahrt: Zum Kaisergarten 16, 54426 Neunkirchen (Hunsrück)
     START: { lat: 49.74834, lon: 6.94230, label: "54426 Neunkirchen (Hunsrück)" },
     // Preise
