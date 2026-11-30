@@ -282,7 +282,9 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 719px) {
   .menu-grid { grid-template-columns: 1fr; }
   .menu-panel { width: 92vw; max-height: 75vh; overflow-y: auto; }
-  body:not(.view-desktop) .header-inner { gap: 8px; padding: 8px 0; }
+  body:not(.view-desktop) .header-inner { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  body:not(.view-desktop) .slider { padding: 14px; border-radius: 14px; }
+  body:not(.view-desktop) .slide .split-grid { gap: 16px; }
   body:not(.view-desktop) .brand img { height: 64px; }
   body:not(.view-desktop) .header-actions { gap: 8px; }
   body:not(.view-desktop) .view-label { display: none; }
