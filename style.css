@@ -218,7 +218,7 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 
 /* Pop-up: Mobil- oder PC-Ansicht beim Öffnen */
 .view-popup { position: fixed; inset: 0; background: rgba(31, 42, 54, .55); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
-.view-popup-card { background: #fff; border-radius: 14px; padding: 28px 24px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+.view-popup-card { background: #fff; border-radius: 14px; padding: 28px 24px; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
 .view-popup-card h2 { font-size: 1.3rem; margin: 0 0 18px; }
-.view-popup-buttons { display: flex; flex-direction: column; gap: 12px; }
-.view-popup-buttons .btn { width: 100%; }
+.view-popup-buttons { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.view-popup-buttons .btn { flex: 1 1 160px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }`n.view-popup-buttons svg { width: 20px; height: 20px; flex-shrink: 0; }
