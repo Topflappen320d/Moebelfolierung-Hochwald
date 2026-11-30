@@ -54,42 +54,28 @@
     });
   }
 
-  // ---------- Umschalter Mobil / PC ----------
+  // ---------- Ansicht umschalten (Mobil / PC), jederzeit per Knopf ----------
+  const VIEW_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>';
+  const VIEW_MONITOR = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="16" x2="12" y2="21"/></svg>';
   function applyView(mode) {
-    document.body.classList.toggle("view-desktop", mode === "desktop");
+    const desktop = mode === "desktop";
+    document.body.classList.toggle("view-desktop", desktop);
+    $$(".view-btn").forEach((b) => {
+      b.querySelector(".view-label").textContent = desktop ? "Mobil-Ansicht" : "PC-Ansicht";
+      b.querySelector(".view-ico").innerHTML = desktop ? VIEW_PHONE : VIEW_MONITOR;
+      b.setAttribute("aria-label", desktop ? "Auf Mobil-Ansicht umschalten" : "Auf PC-Ansicht umschalten");
+    });
   }
-  // Beim Öffnen der Seite fragen: Mobil- oder PC-Ansicht. Bei jedem Seitenaufruf.
-  function initViewPopup() {
-    // Auswahl merken: das Pop-up erscheint nur beim ersten Besuch.
-    const saved = storeGet("mfh-view");
-    if (saved === "mobile" || saved === "desktop") {
-      applyView(saved);
-      return;
-    }
-    const phone = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>';
-    const monitor = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="16" x2="12" y2="21"/></svg>';
-    const box = document.createElement("div");
-    box.className = "view-popup";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-modal", "true");
-    box.setAttribute("aria-labelledby", "view-popup-title");
-    box.innerHTML =
-      '<div class="view-popup-card">' +
-      '<h2 id="view-popup-title">Wie möchtest du die Seite ansehen?</h2>' +
-      '<div class="view-popup-buttons">' +
-      '<div class="view-option">' + phone + '<button type="button" class="btn" data-view="mobile">Mobile Ansicht</button></div>' +
-      '<div class="view-option">' + monitor + '<button type="button" class="btn ghost" data-view="desktop">PC-Ansicht</button></div>' +
-      '</div></div>';
-    document.body.appendChild(box);
-    box.querySelectorAll("button[data-view]").forEach((b) => {
+  function initViewToggle() {
+    applyView(storeGet("mfh-view") === "desktop" ? "desktop" : "mobile");
+    $$(".view-btn").forEach((b) => {
       b.addEventListener("click", () => {
-        storeSet("mfh-view", b.dataset.view);
-        applyView(b.dataset.view);
-        box.remove();
+        const next = document.body.classList.contains("view-desktop") ? "mobile" : "desktop";
+        storeSet("mfh-view", next);
+        applyView(next);
       });
     });
   }
-
   // ---------- Galerie-Lightbox ----------
   function initLightbox() {
     const links = $$("[data-lightbox]");
@@ -388,7 +374,7 @@
   // ---------- Start ----------
   document.addEventListener("DOMContentLoaded", () => {
     initNav();
-    initViewPopup();
+    initViewToggle();
     initLightbox();
     initCalculator();
     initForms();

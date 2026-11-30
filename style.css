@@ -49,6 +49,9 @@ p { margin: 0 0 1em; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
 .brand img { height: 124px; width: auto; }
 /* Bereichsmenü: ein übergeordneter Knopf, darunter die Kacheln */
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.view-ico { display: inline-grid; place-items: center; }
+.view-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .menu { position: relative; }
 .menu-btn {
   display: inline-flex; align-items: center; gap: 10px; background: var(--blue-dark); color: #fff;
