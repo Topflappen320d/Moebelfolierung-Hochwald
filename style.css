@@ -28,9 +28,9 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--blue-dark); }
 h1, h2, h3 { line-height: 1.25; color: var(--ink); }
-h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 600; margin: 0 0 .5em; }
-h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; margin: 1.6em 0 .6em; }
-h3 { font-size: 1.15rem; font-weight: 600; margin: 1.3em 0 .4em; }
+h1 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 600; margin: 0 0 .5em; }
+h2 { font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 600; margin: 1.6em 0 .6em; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 1.3em 0 .4em; }
 p { margin: 0 0 1em; }
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
 .section { padding: 48px 0; }
@@ -74,7 +74,7 @@ p { margin: 0 0 1em; }
   background: var(--blue-dark); color: #fff; border: 2px solid var(--blue-dark); white-space: nowrap;
   font: inherit; font-weight: 600; cursor: pointer; text-align: center;
 }
-.btn:hover { background: #6F5D22; border-color: #6F5D22; }
+.btn:hover { background: #fff; color: var(--blue-dark); border-color: var(--blue-dark); }
 .btn.ghost { background: transparent; color: var(--blue-dark); }
 .btn.ghost:hover { background: var(--blue-soft); }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
