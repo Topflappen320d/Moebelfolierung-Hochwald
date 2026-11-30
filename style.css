@@ -93,7 +93,8 @@ p { margin: 0 0 1em; }
 
 /* Hero */
 .hero { padding: 56px 0 40px; background: linear-gradient(180deg, var(--blue-soft), #fff); }
-.hero-grid { display: grid; gap: 32px; align-items: center; }
+.hero-grid { display: grid; gap: 32px; align-items: start; }
+.hero-photo { width: 100%; max-width: 400px; justify-self: start; }
 .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .hero-img { border-radius: var(--radius); object-fit: cover; aspect-ratio: 4 / 3; width: 100%; }
 .region { font-size: .95rem; color: var(--ink-soft); margin-top: 10px; }
