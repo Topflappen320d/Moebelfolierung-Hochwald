@@ -263,7 +263,7 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 body { background: #FFFFFF; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(120deg, #F3F9FB 0%, #FFFFFF 35%, #E4F0F5 65%, #F5FAFC 100%);
+  background: linear-gradient(120deg, #E6F2F7 0%, #FFFFFF 30%, #BFDCE8 62%, #E9F4F8 100%);
   background-size: 250% 250%;
   animation: mfh-drift 40s ease-in-out infinite;
 }
