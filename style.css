@@ -34,7 +34,7 @@ h3 { font-size: 1.05rem; font-weight: 600; margin: 1.3em 0 .4em; }
 p { margin: 0 0 1em; }
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
 .section { padding: 48px 0; }
-.section.alt { background: var(--bg-alt); }
+.section.alt { background: transparent; }
 .lead { font-size: 1.12rem; color: var(--ink-soft); }
 .muted { color: var(--ink-soft); font-size: .95rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -92,7 +92,7 @@ p { margin: 0 0 1em; }
 }
 
 /* Hero */
-.hero { padding: 56px 0 40px; background: linear-gradient(180deg, var(--blue-soft), #fff); }
+.hero { padding: 56px 0 40px; background: transparent; }
 .hero-grid { display: grid; gap: 32px; align-items: start; }
 .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .hero-img { border-radius: var(--radius); object-fit: cover; aspect-ratio: 4 / 3; width: 100%; }
