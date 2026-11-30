@@ -109,6 +109,13 @@ p { margin: 0 0 1em; }
 .hero { padding: 56px 0 40px; background: transparent; }
 .hero-grid { display: grid; gap: 32px; align-items: start; }
 .video-side { margin: 0; max-width: none; }
+/* Bild/Video links, Text rechts – kompakter als das Startbild */
+.split-grid { display: grid; gap: 24px; align-items: start; }
+.split-grid > .hero-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 720px) {
+  .split-grid { grid-template-columns: minmax(0, 380px) 1fr; }
+}
+body.view-desktop .split-grid { grid-template-columns: minmax(0, 380px) 1fr; }
 .section.pb-tight { padding-bottom: 20px; }
 .side-h { margin-top: 0; }
 .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
