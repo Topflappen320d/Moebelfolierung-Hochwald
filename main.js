@@ -47,21 +47,27 @@
   // ---------- Umschalter Mobil / PC ----------
   function applyView(mode) {
     document.body.classList.toggle("view-desktop", mode === "desktop");
-    const btn = $("#view-switch");
-    if (btn) {
-      btn.textContent = mode === "desktop" ? "Mobil-Ansicht" : "PC-Ansicht";
-      btn.setAttribute("aria-label", mode === "desktop" ? "Zur Mobil-Ansicht wechseln" : "Zur PC-Ansicht wechseln");
-    }
   }
-  function initViewSwitch() {
-    const btn = $("#view-switch");
-    if (!btn) return;
-    const saved = storeGet("mfh-view");
-    applyView(saved === "desktop" ? "desktop" : "mobile");
-    btn.addEventListener("click", () => {
-      const next = document.body.classList.contains("view-desktop") ? "mobile" : "desktop";
-      storeSet("mfh-view", next);
-      applyView(next);
+  // Beim Öffnen der Seite fragen: Mobil- oder PC-Ansicht. Bei jedem Seitenaufruf.
+  function initViewPopup() {
+    const box = document.createElement("div");
+    box.className = "view-popup";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "view-popup-title");
+    box.innerHTML =
+      '<div class="view-popup-card">' +
+      '<h2 id="view-popup-title">Wie möchtest du die Seite ansehen?</h2>' +
+      '<div class="view-popup-buttons">' +
+      '<button type="button" class="btn" data-view="mobile">Mobile Ansicht</button>' +
+      '<button type="button" class="btn ghost" data-view="desktop">PC-Ansicht</button>' +
+      '</div></div>';
+    document.body.appendChild(box);
+    box.querySelectorAll("button[data-view]").forEach((b) => {
+      b.addEventListener("click", () => {
+        applyView(b.dataset.view);
+        box.remove();
+      });
     });
   }
 
@@ -363,7 +369,7 @@
   // ---------- Start ----------
   document.addEventListener("DOMContentLoaded", () => {
     initNav();
-    initViewSwitch();
+    initViewPopup();
     initLightbox();
     initCalculator();
     initForms();
