@@ -2,9 +2,9 @@
    Farben als Tokens, Dark Mode bewusst nicht umgesetzt (klare, helle Linie). */
 
 :root {
-  --blue: #829CBD;        /* Taubenblau aus dem Logo */
-  --blue-dark: #4E6E94;   /* Akzent für Links und Buttons */
-  --blue-soft: #E8EEF5;   /* helle Flächen */
+  --blue: #C0A850;        /* Taubenblau aus dem Logo */
+  --blue-dark: #8C7530;   /* Akzent für Links und Buttons */
+  --blue-soft: #F8F4E6;   /* helle Flächen */
   --ink: #2A2A2A;         /* Fließtext */
   --ink-soft: #5A5F66;    /* Nebentext */
   --bg: #FFFFFF;
@@ -74,7 +74,7 @@ p { margin: 0 0 1em; }
   background: var(--blue-dark); color: #fff; border: 2px solid var(--blue-dark);
   font: inherit; font-weight: 600; cursor: pointer; text-align: center;
 }
-.btn:hover { background: #3c5a7e; border-color: #3c5a7e; }
+.btn:hover { background: #6F5D22; border-color: #6F5D22; }
 .btn.ghost { background: transparent; color: var(--blue-dark); }
 .btn.ghost:hover { background: var(--blue-soft); }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
@@ -145,7 +145,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); outl
 .result tr.total td { font-weight: 700; border-bottom: 0; font-size: 1.1rem; padding-top: 10px; }
 
 /* Fuß */
-.site-footer { background: #1F2A36; color: #D6DEE8; padding: 36px 0; font-size: .95rem; }
+.site-footer { background: #2A2A2A; color: #E6E6E6; padding: 36px 0; font-size: .95rem; }
 .site-footer a { color: #fff; }
 .footer-grid { display: grid; gap: 24px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
