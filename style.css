@@ -211,6 +211,41 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); outl
 .calc-table input { padding: 8px 10px; }
 .calc-table .qty { width: 80px; }
 .calc-table .dim { width: 140px; min-width: 120px; }
+/* Kalkulator: Auswahl per Kachel-Fläche */
+.pick {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-width: 150px; min-height: 42px;
+  background: #fff; border: 1px solid #C5CDD6; border-radius: 8px; padding: 6px 10px;
+  font: inherit; font-size: .92rem; color: var(--ink); cursor: pointer; text-align: left;
+}
+.pick:hover { border-color: var(--blue-dark); }
+.pick:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.pick-ico { flex: 0 0 26px; display: inline-grid; place-items: center; color: var(--blue-dark); }
+.pick-ico svg, .pick-tile .pick-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pick-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-chev { font-size: .7rem; color: var(--ink-soft); }
+.pick-panel {
+  position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
+  background: rgba(31,42,54,.35); padding: 16px;
+}
+.pick-panel.open { display: flex; }
+.pick-card {
+  background: #fff; border-radius: 18px; padding: 18px; width: min(760px, 100%); max-height: 85vh; overflow-y: auto;
+  box-shadow: 0 18px 44px rgba(31,42,54,.25);
+}
+.pick-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px 4px; }
+.pick-title { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.pick-close { background: none; border: 0; font-size: 1.5rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.pick-tile {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; font: inherit; font-size: .92rem; color: var(--ink); cursor: pointer; text-align: left;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.pick-tile:hover, .pick-tile:focus-visible { background: var(--blue-soft); border-color: var(--blue); transform: translateX(2px); outline: none; }
+.pick-tile[aria-selected="true"] { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+.pick-tile[aria-selected="true"] .pick-ico { color: #fff; }
+.pick-tile .pick-ico { flex: 0 0 28px; }
+@media (max-width: 719px) { .pick-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .pick { min-width: 130px; } }
 .calc-table .rm { background: none; border: 0; color: #A22A2A; cursor: pointer; font-size: 1.2rem; }
 .result { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 .result table { width: 100%; border-collapse: collapse; }

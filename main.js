@@ -107,10 +107,119 @@
 
   // ---------- Kalkulator ----------
   // Auswahl für den Kunden (hat keinen Einfluss auf den Preis, nur Orientierung)
-  const BEREICH_OPTIONS = ["Möbelfront", "Arbeitsplatte", "Wand", "Küche", "Badezimmer", "Fliesen", "Sichtschutz (Fenster)"];
+  // Auswahl für den Kunden (hat keinen Einfluss auf den Preis, nur Orientierung)
+  const BEREICH_OPTIONS = ["Wand/Wände", "Tür(en)", "Möbelfronten", "Spritzschutz", "Arbeitsplatte", "Kücheninsel", "Haushaltsgeräte", "Schreibtisch", "Tisch oder Theke", "Regale & Nischen", "Kopfteil", "Kleiderschrank", "Nachttisch", "Waschtischunterschrank", "Duschwand", "Badewannenverkleidung", "Badmöbel", "Spiegelrahmen", "Schranktüren", "Schuhschrank", "Konsolentisch", "Empfangstheke", "Bartheke", "Präsentationsregale", "Säulen", "Beschilderung", "Küche", "Badezimmer", "Fliesen", "Sichtschutz (Fenster)", "Sonstige"];
   const DEKOR_OPTIONS = ["Noch offen", "Holz", "Stein", "Textil", "Unifarben", "Stahl & Metall", "Organisch"];
 
+  // Kleine Symbole (48er Raster, Linienstil wie auf der Kollektion-Seite)
+  const ICONS = {
+    wand: '<rect x="6" y="6" width="36" height="36" rx="2"/><line x1="6" y1="18" x2="42" y2="18"/><line x1="6" y1="30" x2="42" y2="30"/>',
+    tuer: '<rect x="12" y="6" width="24" height="36" rx="2"/><circle cx="31" cy="25" r="1.5"/>',
+    front: '<rect x="6" y="8" width="36" height="32" rx="2"/><line x1="24" y1="8" x2="24" y2="40"/>',
+    spritz: '<rect x="8" y="10" width="32" height="24" rx="2"/><line x1="8" y1="40" x2="40" y2="40"/>',
+    arbeit: '<rect x="6" y="20" width="36" height="6"/><line x1="12" y1="26" x2="12" y2="38"/><line x1="36" y1="26" x2="36" y2="38"/>',
+    insel: '<rect x="10" y="14" width="28" height="12" rx="2"/><line x1="14" y1="26" x2="14" y2="38"/><line x1="34" y1="26" x2="34" y2="38"/>',
+    haushalt: '<rect x="12" y="8" width="24" height="32" rx="3"/><circle cx="24" cy="22" r="5"/><line x1="12" y1="34" x2="36" y2="34"/>',
+    schreib: '<rect x="6" y="10" width="36" height="22" rx="2"/><line x1="24" y1="32" x2="24" y2="40"/><line x1="16" y1="40" x2="32" y2="40"/>',
+    tisch: '<rect x="6" y="16" width="36" height="4"/><line x1="12" y1="20" x2="12" y2="40"/><line x1="36" y1="20" x2="36" y2="40"/>',
+    regal: '<rect x="8" y="6" width="32" height="10"/><rect x="8" y="19" width="32" height="10"/><rect x="8" y="32" width="32" height="10"/>',
+    kopf: '<rect x="8" y="14" width="32" height="8" rx="2"/><rect x="6" y="22" width="36" height="14" rx="2"/>',
+    kleider: '<line x1="24" y1="6" x2="24" y2="12"/><path d="M24 12 L10 34 H38 Z"/>',
+    nacht: '<rect x="12" y="30" width="24" height="10" rx="2"/><line x1="24" y1="30" x2="24" y2="20"/><path d="M16 20 H32 L28 10 H20 Z"/>',
+    waschtisch: '<ellipse cx="24" cy="26" rx="14" ry="6"/><line x1="6" y1="36" x2="42" y2="36"/>',
+    dusch: '<line x1="16" y1="8" x2="16" y2="14"/><line x1="10" y1="14" x2="30" y2="14"/><line x1="14" y1="22" x2="14" y2="26"/><line x1="20" y1="22" x2="20" y2="26"/><line x1="26" y1="22" x2="26" y2="26"/><line x1="32" y1="22" x2="32" y2="26"/><line x1="17" y1="32" x2="17" y2="36"/><line x1="23" y1="32" x2="23" y2="36"/><line x1="29" y1="32" x2="29" y2="36"/>',
+    wanne: '<rect x="6" y="20" width="36" height="14" rx="4"/><line x1="12" y1="34" x2="12" y2="40"/><line x1="36" y1="34" x2="36" y2="40"/>',
+    badmoebel: '<rect x="8" y="14" width="32" height="26" rx="2"/><line x1="8" y1="22" x2="40" y2="22"/>',
+    spiegel: '<rect x="8" y="6" width="32" height="36" rx="2"/><rect x="14" y="12" width="20" height="24"/>',
+    schranktuer: '<rect x="8" y="6" width="32" height="36" rx="2"/><line x1="24" y1="6" x2="24" y2="42"/>',
+    schuh: '<rect x="10" y="8" width="28" height="32" rx="2"/><line x1="10" y1="20" x2="38" y2="20"/><line x1="10" y1="32" x2="38" y2="32"/>',
+    konsole: '<rect x="6" y="14" width="36" height="4"/><line x1="12" y1="18" x2="12" y2="40"/><line x1="36" y1="18" x2="36" y2="40"/>',
+    empfang: '<rect x="6" y="22" width="36" height="18" rx="2"/><path d="M6 22 Q24 10 42 22"/>',
+    bar: '<path d="M18 10 H30 L27 22 H21 Z"/><line x1="24" y1="22" x2="24" y2="40"/><line x1="18" y1="40" x2="30" y2="40"/>',
+    praes: '<rect x="6" y="8" width="36" height="24" rx="2"/><line x1="24" y1="32" x2="24" y2="40"/><line x1="16" y1="40" x2="32" y2="40"/>',
+    saeulen: '<rect x="14" y="8" width="20" height="32" rx="2"/><line x1="14" y1="14" x2="34" y2="14"/><line x1="14" y1="34" x2="34" y2="34"/>',
+    beschild: '<rect x="6" y="10" width="36" height="20" rx="2"/><line x1="24" y1="30" x2="24" y2="40"/>',
+    sonst: '<path d="M32 8 L40 16 L18 38 L8 40 L10 30 Z"/>',
+    kueche: '<rect x="6" y="8" width="36" height="32" rx="2"/><line x1="24" y1="8" x2="24" y2="40"/>',
+    bad: '<path d="M8 22 H40 V28 A8 8 0 0 1 32 36 H16 A8 8 0 0 1 8 28 Z"/><line x1="14" y1="14" x2="18" y2="22"/>',
+    fliesen: '<rect x="6" y="6" width="36" height="36"/><line x1="18" y1="6" x2="18" y2="42"/><line x1="30" y1="6" x2="30" y2="42"/><line x1="6" y1="18" x2="42" y2="18"/><line x1="6" y1="30" x2="42" y2="30"/>',
+    fenster: '<rect x="8" y="6" width="32" height="36" rx="2"/><line x1="24" y1="6" x2="24" y2="42"/><line x1="8" y1="24" x2="40" y2="24"/>',
+    frage: '<circle cx="24" cy="24" r="18"/><path d="M19 19 a5 5 0 1 1 7 4.6 c-1.4 0.6 -2 1.6 -2 3 V28"/><circle cx="24" cy="34" r="1" fill="currentColor"/>',
+    holz: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="4"/>',
+    stein: '<path d="M10 34 L6 22 L14 12 L30 9 L42 16 L40 30 L30 39 L16 39 Z"/><path d="M18 24 L24 20 L32 26"/>',
+    textil: '<path d="M8 16 Q16 10 24 16 T40 16"/><path d="M8 24 Q16 18 24 24 T40 24"/><path d="M8 32 Q16 26 24 32 T40 32"/>',
+    unifarben: '<circle cx="24" cy="24" r="16"/><path d="M24 8 A16 16 0 0 1 24 40 Z" fill="currentColor"/>',
+    stahl: '<path d="M6 12 H42 V16 H28 V32 H42 V36 H6 V32 H20 V16 H6 Z"/>',
+    organisch: '<path d="M8 28 C12 16 20 16 24 24 C28 32 36 32 40 20"/><path d="M8 38 C12 30 20 30 24 36"/>'
+  };
+  const BEREICH_ICON = { "Wand/Wände": "wand", "Tür(en)": "tuer", "Möbelfronten": "front", "Spritzschutz": "spritz", "Arbeitsplatte": "arbeit", "Kücheninsel": "insel", "Haushaltsgeräte": "haushalt", "Schreibtisch": "schreib", "Tisch oder Theke": "tisch", "Regale & Nischen": "regal", "Kopfteil": "kopf", "Kleiderschrank": "kleider", "Nachttisch": "nacht", "Waschtischunterschrank": "waschtisch", "Duschwand": "dusch", "Badewannenverkleidung": "wanne", "Badmöbel": "badmoebel", "Spiegelrahmen": "spiegel", "Schranktüren": "schranktuer", "Schuhschrank": "schuh", "Konsolentisch": "konsole", "Empfangstheke": "empfang", "Bartheke": "bar", "Präsentationsregale": "praes", "Säulen": "saeulen", "Beschilderung": "beschild", "Küche": "kueche", "Badezimmer": "bad", "Fliesen": "fliesen", "Sichtschutz (Fenster)": "fenster", "Sonstige": "sonst" };
+  const DEKOR_ICON = { "Noch offen": "frage", "Holz": "holz", "Stein": "stein", "Textil": "textil", "Unifarben": "unifarben", "Stahl & Metall": "stahl", "Organisch": "organisch" };
+  const iconSvg = (key) => '<svg viewBox="0 0 48 48" aria-hidden="true">' + ICONS[key] + '</svg>';
   const fmt = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+
+  // Auswahl per Kacheln (wie das Menü oben): Knopf in der Zeile öffnet eine große Fläche
+  const PICK = {
+    bereich: { title: "Bereich wählen", options: BEREICH_OPTIONS, icon: (v) => BEREICH_ICON[v] || "sonst" },
+    dekor: { title: "Dekor-Kategorie wählen", options: DEKOR_OPTIONS, icon: (v) => DEKOR_ICON[v] || "frage" }
+  };
+  function pickHTML(kind, value) {
+    const def = PICK[kind];
+    const sel = '<select class="' + kind + '" hidden>' + def.options.map((o) => '<option value="' + o + '"' + (o === value ? ' selected' : '') + '>' + o + '</option>').join("") + '</select>';
+    return '<button type="button" class="pick" data-kind="' + kind + '" aria-haspopup="dialog"><span class="pick-ico">' + iconSvg(def.icon(value)) + '</span><span class="pick-txt">' + value + '</span><span class="pick-chev" aria-hidden="true">&#9662;</span></button>' + sel;
+  }
+  let pickBtn = null;
+  let pickPanel = null;
+  function ensurePickPanel() {
+    if (pickPanel) return pickPanel;
+    pickPanel = document.createElement("div");
+    pickPanel.className = "pick-panel";
+    pickPanel.innerHTML = '<div class="pick-card" role="dialog" aria-modal="true"><div class="pick-head"><strong class="pick-title"></strong><button type="button" class="pick-close" aria-label="Schließen">×</button></div><div class="pick-grid"></div></div>';
+    document.body.appendChild(pickPanel);
+    pickPanel.addEventListener("click", (e) => {
+      if (e.target === pickPanel || e.target.closest(".pick-close")) return closePick();
+      const tile = e.target.closest(".pick-tile");
+      if (tile && pickBtn) {
+        const row = pickBtn.parentElement;
+        const sel = row.querySelector("select");
+        sel.value = tile.dataset.value;
+        syncPick(pickBtn);
+        closePick();
+        pickBtn.focus();
+      }
+    });
+    return pickPanel;
+  }
+  function syncPick(btn) {
+    const sel = btn.parentElement.querySelector("select");
+    const kind = btn.dataset.kind;
+    btn.querySelector(".pick-txt").textContent = sel.value;
+    btn.querySelector(".pick-ico").innerHTML = iconSvg(PICK[kind].icon(sel.value));
+  }
+  function openPick(btn) {
+    pickBtn = btn;
+    const kind = btn.dataset.kind;
+    const def = PICK[kind];
+    const current = btn.parentElement.querySelector("select").value;
+    const panel = ensurePickPanel();
+    panel.querySelector(".pick-title").textContent = def.title;
+    panel.querySelector(".pick-grid").innerHTML = def.options.map((o) =>
+      '<button type="button" class="pick-tile" data-value="' + o + '" aria-selected="' + (o === current) + '"><span class="pick-ico">' + iconSvg(def.icon(o)) + '</span><span>' + o + '</span></button>'
+    ).join("");
+    panel.classList.add("open");
+    const first = panel.querySelector('.pick-tile[aria-selected="true"]') || panel.querySelector(".pick-tile");
+    if (first) first.focus();
+  }
+  function closePick() {
+    if (pickPanel) pickPanel.classList.remove("open");
+    pickBtn = null;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".pick");
+    if (b && b.closest("#elemente")) openPick(b);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pickPanel && pickPanel.classList.contains("open")) closePick();
+  });
 
   function addRow(tbody, values) {
     const tr = document.createElement("tr");
@@ -118,8 +227,8 @@
       '<td><label class="sr-only">Anzahl</label><input type="number" class="qty" min="1" step="1" value="' + (values.qty || 1) + '"></td>' +
       '<td><label class="sr-only">Breite in cm</label><input type="number" class="dim w" min="1" step="1" placeholder="Breite cm" value="' + (values.w || "") + '"></td>' +
       '<td><label class="sr-only">Höhe in cm</label><input type="number" class="dim h" min="1" step="1" placeholder="Höhe cm" value="' + (values.h || "") + '"></td>' +
-      '<td><label class="sr-only">Bereich</label><select class="bereich">' + BEREICH_OPTIONS.map((o) => '<option value="' + o + '">' + o + '</option>').join("") + '</select></td>' +
-      '<td><label class="sr-only">Dekor-Kategorie</label><select class="dekor">' + DEKOR_OPTIONS.map((o) => '<option value="' + o + '">' + o + '</option>').join("") + '</select></td>' +
+      '<td class="pick-cell">' + pickHTML("bereich", values.bereich || BEREICH_OPTIONS[0]) + '</td>' +
+      '<td class="pick-cell">' + pickHTML("dekor", values.dekor || DEKOR_OPTIONS[0]) + '</td>' +
       '<td><button type="button" class="rm" aria-label="Zeile entfernen">×</button></td>';
     tbody.appendChild(tr);
     $(".rm", tr).addEventListener("click", () => {
@@ -130,7 +239,6 @@
     });
     $$("input", tr).forEach((i) => i.addEventListener("input", updateArea));
   }
-
   // Eine ausgegraute Zeile am Ende, nur zur Anzeige (nicht anklickbar).
   // Sie wird durch den Button „+ Element hinzufügen“ zu einer echten Zeile.
   function ensureGhost(tbody) {
