@@ -258,3 +258,18 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .view-option { display: flex; align-items: center; gap: 8px; flex: 1 1 180px; }
 .view-option .btn { flex: 1; }
 .view-option svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--blue-dark); }
+
+/* Dezenter, langsam wandernder Farbverlauf im Hintergrund (Farben aus dem Logo) */
+body { background: #FFFFFF; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(120deg, #F3F9FB 0%, #FFFFFF 35%, #E4F0F5 65%, #F5FAFC 100%);
+  background-size: 250% 250%;
+  animation: mfh-drift 40s ease-in-out infinite;
+}
+@keyframes mfh-drift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
