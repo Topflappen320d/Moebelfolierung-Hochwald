@@ -28,7 +28,7 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--blue-dark); }
 h1, h2, h3 { line-height: 1.25; color: var(--ink); }
-h1 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 600; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 600; margin: 0 0 .5em; }
 h2 { font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 600; margin: 1.6em 0 .6em; }
 h3 { font-size: 1.05rem; font-weight: 600; margin: 1.3em 0 .4em; }
 p { margin: 0 0 1em; }
@@ -223,7 +223,7 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .view-popup-buttons { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .btn img { display: inline; vertical-align: middle; }
 /* Cover-Styl-Logo in der Schriftfarbe des Buttons (weiß, auf Hover blau) */
-.cs-logo { display: inline-block; width: 97px; height: 34px; margin-left: 6px; vertical-align: middle;
+.cs-logo { display: inline-block; width: 120px; height: 42px; margin-left: 6px; vertical-align: middle;
   background-color: currentColor;
   -webkit-mask: url("coverstyl-logo-weiss.png") no-repeat center / contain;
   mask: url("coverstyl-logo-weiss.png") no-repeat center / contain; }
