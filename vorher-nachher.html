@@ -11,12 +11,12 @@
 <style>
   /* Vorher-Nachher-Slider: ein großer Regler, Auswahl über Seiten-Tabs */
   .vn-slider { margin-top: 56px; }
-  .vn-pager { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .vn-pager { display: flex; justify-content: center; gap: 18px; margin: 0 0 14px; }
   .vn-tab {
-    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
-    background: #fff; color: var(--blue-dark); font: inherit; font-size: .95rem; cursor: pointer;
+    background: none; border: 0; padding: 4px 6px; font: inherit; font-size: 1rem;
+    color: var(--ink-soft); cursor: pointer; border-bottom: 2px solid transparent;
   }
-  .vn-tab[aria-selected="true"] { background: var(--blue-dark); color: #fff; border-color: var(--blue-dark); }
+  .vn-tab[aria-selected="true"] { color: var(--blue-dark); font-weight: 600; border-bottom-color: var(--blue-dark); }
   .vn-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .ba {
     position: relative; overflow: hidden; border-radius: var(--radius);
@@ -88,10 +88,10 @@
 
       <div class="vn-slider" id="vn-slider">
         <div class="vn-pager" role="tablist" aria-label="Vorher-Nachher-Beispiele auswählen">
-          <button type="button" class="vn-tab" role="tab" aria-selected="true" aria-controls="vn-1" data-idx="0">Orange</button>
-          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-2" data-idx="1">Rot</button>
-          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-3" data-idx="2">Aufzug</button>
-          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-4" data-idx="3">Aktenschrank</button>
+          <button type="button" class="vn-tab" role="tab" aria-selected="true" aria-controls="vn-1" data-idx="0" aria-label="Beispiel 1">1</button>
+          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-2" data-idx="1" aria-label="Beispiel 2">2</button>
+          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-3" data-idx="2" aria-label="Beispiel 3">3</button>
+          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-4" data-idx="3" aria-label="Beispiel 4">4</button>
         </div>
         <figure class="ba" id="vn-1">
           <img class="ba-after" src="orange-nachher.jpg" alt="Orange Projekt nach der Folierung" loading="lazy">
