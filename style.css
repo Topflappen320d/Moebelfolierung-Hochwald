@@ -109,6 +109,7 @@ p { margin: 0 0 1em; }
 .hero { padding: 56px 0 40px; background: transparent; }
 .hero-grid { display: grid; gap: 32px; align-items: start; }
 .video-side { margin: 0; max-width: none; }
+.section.pb-tight { padding-bottom: 20px; }
 .side-h { margin-top: 0; }
 .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .hero-img { border-radius: var(--radius); object-fit: cover; aspect-ratio: 4 / 3; width: 100%; }
