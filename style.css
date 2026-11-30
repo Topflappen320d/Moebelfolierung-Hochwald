@@ -222,6 +222,11 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .view-popup-card h2 { font-size: 1.3rem; margin: 0 0 18px; }
 .view-popup-buttons { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .btn img { display: inline; vertical-align: middle; }
+/* Cover-Styl-Logo in der Schriftfarbe des Buttons (weiß, auf Hover blau) */
+.cs-logo { display: inline-block; width: 97px; height: 34px; margin-left: 6px; vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: url("coverstyl-logo-weiss.png") no-repeat center / contain;
+  mask: url("coverstyl-logo-weiss.png") no-repeat center / contain; }
 .view-popup-buttons .btn { display: inline-flex; align-items: center; justify-content: center; }
 .view-option { display: flex; align-items: center; gap: 8px; flex: 1 1 180px; }
 .view-option .btn { flex: 1; }
