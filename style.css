@@ -124,7 +124,18 @@ body.view-desktop .split-grid { grid-template-columns: minmax(0, 380px) 1fr; }
 }
 .slide-tab[aria-selected="true"] { color: var(--blue-dark); font-weight: 600; border-bottom-color: var(--blue-dark); }
 .slide-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.slide[hidden] { display: none; }
+/* Karussell: Folien gleiten nacheinander durch */
+.slider { overflow: hidden; }
+.slider-track { display: flex; transition: transform .8s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 0; }
+.slider-dots { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+.slider-dot {
+  width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px;
+  background: var(--line); cursor: pointer; transition: width .3s, background .3s;
+}
+.slider-dot[aria-current="true"] { width: 26px; background: var(--blue-dark); }
+.slider-dot:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .slider-track { transition: none; } }
 .section.pb-tight { padding-bottom: 20px; }
 .side-h { margin-top: 0; }
 .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
