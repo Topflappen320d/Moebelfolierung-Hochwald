@@ -46,8 +46,8 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(6px);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
-.brand img { height: 124px; width: auto; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; padding-top: 14px; padding-bottom: 14px; }
+.brand img { height: 100px; width: auto; }
 /* Bereichsmenü: ein übergeordneter Knopf, darunter die Kacheln */
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .view-ico { display: inline-grid; place-items: center; }
