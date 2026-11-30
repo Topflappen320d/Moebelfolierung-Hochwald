@@ -35,7 +35,7 @@
 
   // ---------- Bereichsmenü (Knopf öffnet die Kacheln) ----------
   function initNav() {
-    const btn = $(".menu-btn");
+    const btn = $(".menu > .menu-btn");
     const panel = $(".menu-panel");
     if (!btn || !panel) return;
     const setOpen = (open) => {
@@ -54,25 +54,21 @@
     });
   }
 
-  // ---------- Ansicht umschalten (Mobil / PC), jederzeit per Knopf ----------
-  const VIEW_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>';
-  const VIEW_MONITOR = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="16" x2="12" y2="21"/></svg>';
+  // ---------- Ansicht umschalten: zwei Knöpfe Mobil / PC ----------
   function applyView(mode) {
     const desktop = mode === "desktop";
     document.body.classList.toggle("view-desktop", desktop);
-    $$(".view-btn").forEach((b) => {
-      b.querySelector(".view-label").textContent = desktop ? "Mobil-Ansicht" : "PC-Ansicht";
-      b.querySelector(".view-ico").innerHTML = desktop ? VIEW_PHONE : VIEW_MONITOR;
-      b.setAttribute("aria-label", desktop ? "Auf Mobil-Ansicht umschalten" : "Auf PC-Ansicht umschalten");
+    $$(".view-seg button[data-view]").forEach((b) => {
+      const active = b.dataset.view === (desktop ? "desktop" : "mobile");
+      b.setAttribute("aria-pressed", active ? "true" : "false");
     });
   }
   function initViewToggle() {
     applyView(storeGet("mfh-view") === "desktop" ? "desktop" : "mobile");
-    $$(".view-btn").forEach((b) => {
+    $$(".view-seg button[data-view]").forEach((b) => {
       b.addEventListener("click", () => {
-        const next = document.body.classList.contains("view-desktop") ? "mobile" : "desktop";
-        storeSet("mfh-view", next);
-        applyView(next);
+        storeSet("mfh-view", b.dataset.view);
+        applyView(b.dataset.view);
       });
     });
   }
