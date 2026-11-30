@@ -9,13 +9,22 @@
 <link rel="icon" href="img/logo.png">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  /* Vorher-Nachher-Slider */
+  /* Vorher-Nachher-Slider: ein großer Regler, Auswahl über Seiten-Tabs */
+  .vn-slider { margin-top: 56px; }
+  .vn-pager { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .vn-tab {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: #fff; color: var(--blue-dark); font: inherit; font-size: .95rem; cursor: pointer;
+  }
+  .vn-tab[aria-selected="true"] { background: var(--blue-dark); color: #fff; border-color: var(--blue-dark); }
+  .vn-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .ba {
     position: relative; overflow: hidden; border-radius: var(--radius);
-    width: 100%; max-width: 820px; margin: 0 0 8px; background: var(--bg-alt);
+    width: 100%; height: clamp(320px, 62vw, 640px); margin: 0 0 8px; background: var(--blue-soft);
     --pos: 50%;
   }
-  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+  .ba[hidden] { display: none; }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none; }
   .ba .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
   .ba .ba-handle {
     position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px;
@@ -36,8 +45,6 @@
   }
   .ba .ba-label.l { left: 12px; }
   .ba .ba-label.r { right: 12px; }
-  .ba-title { margin: 28px 0 10px; font-size: 1.2rem; font-weight: 600; }
-  .ba-hint { font-size: .9rem; color: var(--ink-soft); margin-bottom: 36px; }
 </style>
 </head>
 <body>
@@ -78,39 +85,47 @@
         <div class="card"><div style="text-align:center"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px"><path d="M24 6 C14 18 10 24 10 30 a14 14 0 0 0 28 0 C38 24 34 18 24 6 Z"/></svg></div><h3>2. Dekor wählen</h3><p>Probiere verschiedene Folien aus der Kollektion aus.</p></div>
         <div class="card"><div style="text-align:center"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px"><path d="M8 10h32a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H22l-8 7v-7H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/></svg></div><h3>3. Anfragen</h3><p>Schick mir das Ergebnis über das <a href="preisrechner.html">Anfrageformular</a>. Dann kalkuliere ich das Projekt.</p></div>
       </div>
-      <figure class="ba" style="aspect-ratio: 4 / 3">
-        <img class="ba-after" src="img/vorher-nachher/orange-nachher.jpg" alt="Orange Projekt nach der Folierung" loading="lazy">
-        <img class="ba-before" src="img/vorher-nachher/orange-vorher.jpg" alt="Orange Projekt vorher" loading="lazy">
-        <span class="ba-handle" aria-hidden="true"></span>
-        <span class="ba-label l">Vorher</span>
-        <span class="ba-label r">Nachher</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler Orange">
-      </figure>
-      <figure class="ba" style="aspect-ratio: 16 / 9">
-        <img class="ba-after" src="img/vorher-nachher/rot-nachher.jpg" alt="Rotes Projekt nach der Folierung" loading="lazy">
-        <img class="ba-before" src="img/vorher-nachher/rot-vorher.jpg" alt="Rotes Projekt vorher" loading="lazy">
-        <span class="ba-handle" aria-hidden="true"></span>
-        <span class="ba-label l">Vorher</span>
-        <span class="ba-label r">Nachher</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler Rot">
-      </figure>
-      <figure class="ba" style="aspect-ratio: 1400 / 1866">
-        <img class="ba-after" src="img/vorher-nachher/aufzug-nachher.jpg" alt="Aufzug nach der Folierung" loading="lazy">
-        <img class="ba-before" src="img/vorher-nachher/aufzug-vorher.jpg" alt="Aufzug vorher" loading="lazy">
-        <span class="ba-handle" aria-hidden="true"></span>
-        <span class="ba-label l">Vorher</span>
-        <span class="ba-label r">Nachher</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler Aufzug">
-      </figure>
-      <figure class="ba" style="aspect-ratio: 1400 / 1866">
-        <img class="ba-after" src="img/vorher-nachher/aktenschrank-nachher.jpg" alt="Aktenschrank nach der Folierung" loading="lazy">
-        <img class="ba-before" src="img/vorher-nachher/aktenschrank-vorher.jpg" alt="Aktenschrank vorher" loading="lazy">
-        <span class="ba-handle" aria-hidden="true"></span>
-        <span class="ba-label l">Vorher</span>
-        <span class="ba-label r">Nachher</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler Aktenschrank">
-      </figure>
 
+      <div class="vn-slider" id="vn-slider">
+        <div class="vn-pager" role="tablist" aria-label="Vorher-Nachher-Beispiele auswählen">
+          <button type="button" class="vn-tab" role="tab" aria-selected="true" aria-controls="vn-1" data-idx="0">Orange</button>
+          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-2" data-idx="1">Rot</button>
+          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-3" data-idx="2">Aufzug</button>
+          <button type="button" class="vn-tab" role="tab" aria-selected="false" aria-controls="vn-4" data-idx="3">Aktenschrank</button>
+        </div>
+        <figure class="ba" id="vn-1">
+          <img class="ba-after" src="img/vorher-nachher/orange-nachher.jpg" alt="Orange Projekt nach der Folierung" loading="lazy">
+          <img class="ba-before" src="img/vorher-nachher/orange-vorher.jpg" alt="Orange Projekt vorher" loading="lazy">
+          <span class="ba-handle" aria-hidden="true"></span>
+          <span class="ba-label l">Vorher</span>
+          <span class="ba-label r">Nachher</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler Orange">
+        </figure>
+        <figure class="ba" id="vn-2" hidden>
+          <img class="ba-after" src="img/vorher-nachher/rot-nachher.jpg" alt="Rotes Projekt nach der Folierung" loading="lazy">
+          <img class="ba-before" src="img/vorher-nachher/rot-vorher.jpg" alt="Rotes Projekt vorher" loading="lazy">
+          <span class="ba-handle" aria-hidden="true"></span>
+          <span class="ba-label l">Vorher</span>
+          <span class="ba-label r">Nachher</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler Rot">
+        </figure>
+        <figure class="ba" id="vn-3" hidden>
+          <img class="ba-after" src="img/vorher-nachher/aufzug-nachher.jpg" alt="Aufzug nach der Folierung" loading="lazy">
+          <img class="ba-before" src="img/vorher-nachher/aufzug-vorher.jpg" alt="Aufzug vorher" loading="lazy">
+          <span class="ba-handle" aria-hidden="true"></span>
+          <span class="ba-label l">Vorher</span>
+          <span class="ba-label r">Nachher</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler Aufzug">
+        </figure>
+        <figure class="ba" id="vn-4" hidden>
+          <img class="ba-after" src="img/vorher-nachher/aktenschrank-nachher.jpg" alt="Aktenschrank nach der Folierung" loading="lazy">
+          <img class="ba-before" src="img/vorher-nachher/aktenschrank-vorher.jpg" alt="Aktenschrank vorher" loading="lazy">
+          <span class="ba-handle" aria-hidden="true"></span>
+          <span class="ba-label l">Vorher</span>
+          <span class="ba-label r">Nachher</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler Aktenschrank">
+        </figure>
+      </div>
 
     </div>
   </section>
@@ -136,13 +151,32 @@
 </footer>
 
 <script>
-  // Vorher-Nachher-Regler: setzt die Position der Trennlinie
-  document.querySelectorAll('.ba input[type="range"]').forEach(function (input) {
-    var box = input.parentElement;
-    function update() { box.style.setProperty('--pos', input.value + '%'); }
-    input.addEventListener('input', update);
-    update();
-  });
+  // Vorher-Nachher-Regler: Trennlinie setzen und zwischen den Beispielen wechseln
+  (function () {
+    document.querySelectorAll('.ba input[type="range"]').forEach(function (input) {
+      var box = input.parentElement;
+      function update() { box.style.setProperty('--pos', input.value + '%'); }
+      input.addEventListener('input', update);
+      update();
+    });
+
+    var tabs = document.querySelectorAll('.vn-tab');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var idx = tab.getAttribute('data-idx');
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        document.querySelectorAll('.vn-slider .ba').forEach(function (fig, i) {
+          var show = String(i) === idx;
+          fig.hidden = !show;
+          if (show) {
+            var range = fig.querySelector('input[type="range"]');
+            range.value = 50;
+            fig.style.setProperty('--pos', '50%');
+          }
+        });
+      });
+    });
+  })();
 </script>
 <script src="js/main.js" defer></script>
 </body>
