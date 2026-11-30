@@ -33,14 +33,24 @@
   function storeGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
   function storeSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) { /* ignorieren */ } }
 
-  // ---------- Navigation (Mobil einklappbar) ----------
+  // ---------- Bereichsmenü (Knopf öffnet die Kacheln) ----------
   function initNav() {
-    const toggle = $(".nav-toggle");
-    const nav = $("#hauptnavigation");
-    if (!toggle || !nav) return;
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    const btn = $(".menu-btn");
+    const panel = $(".menu-panel");
+    if (!btn || !panel) return;
+    const setOpen = (open) => {
+      panel.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(!panel.classList.contains("open"));
+    });
+    document.addEventListener("click", (e) => {
+      if (!panel.contains(e.target) && e.target !== btn) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
     });
   }
 
