@@ -71,14 +71,32 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <img class="hero-img hero-photo" src="startseite-tischkante.jpg" alt="Folie wird über eine Tischkante gezogen" width="1600" height="1200">
-      <div>
-        <h1>Aufwerten statt wegwerfen!</h1>
-        <p class="lead">Ich foliere Küchen, Möbel und Wände und gebe ihnen ein neues Gesicht. Individuell, hochwertig und mit viel Herzblut. Nachhaltiger als neu kaufen und deutlich günstiger.</p>
-        <div class="cta-row">
-          <a class="btn" href="preisrechner.html">Anfrage stellen</a>
+  <section class="section home-slides">
+    <div class="wrap">
+      <div class="slide-pager" role="tablist" aria-label="Startseite: Bereiche wählen">
+        <button type="button" class="slide-tab" role="tab" aria-selected="true" aria-controls="slide-1" data-idx="0" aria-label="Seite 1">1</button>
+        <button type="button" class="slide-tab" role="tab" aria-selected="false" aria-controls="slide-2" data-idx="1" aria-label="Seite 2">2</button>
+      </div>
+      <div class="slide" id="slide-1">
+        <div class="split-grid">
+          <img class="hero-img" src="startseite-tischkante.jpg" alt="Folie wird über eine Tischkante gezogen" width="1600" height="1200">
+          <div>
+            <h1 class="side-h">Aufwerten statt wegwerfen!</h1>
+            <p class="lead">Ich foliere Küchen, Möbel und Wände und gebe ihnen ein neues Gesicht. Individuell, hochwertig und mit viel Herzblut. Nachhaltiger als neu kaufen und deutlich günstiger.</p>
+            <div class="cta-row">
+              <a class="btn" href="preisrechner.html">Anfrage stellen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" id="slide-2" hidden>
+        <div class="split-grid">
+          <img class="hero-img" src="startseite-rollen.jpg" alt="Folienrollen" width="1600" height="1200">
+          <div>
+            <h2 class="side-h">Der Kalkulator</h2>
+            <p>Gib deine Elemente mit Maßen ein und erhalte eine unverbindliche Preisrichtung. Die Anfrage geht direkt an mich.</p>
+            <a class="btn" href="preisrechner.html">Zum Kalkulator</a>
+          </div>
         </div>
       </div>
     </div>
@@ -86,34 +104,16 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="split-grid">
-        <img class="hero-img" src="startseite-rollen.jpg" alt="Folienrollen" loading="lazy" width="1600" height="1200">
-        <div>
-          <h2 class="side-h">Der Kalkulator</h2>
-          <p>Gib deine Elemente mit Maßen ein und erhalte eine unverbindliche Preisrichtung. Die Anfrage geht direkt an mich.</p>
-          <a class="btn" href="preisrechner.html">Zum Kalkulator</a>
-        </div>
+      <h2>So arbeite ich:</h2>
+      <p>Schau dir an, wie aus einem Badezimmer mit alten Fliesen ein frischer Raum wird. Jede Fläche bekommt mit der Folie ein neues Gesicht, Schritt für Schritt und mit viel Sorgfalt und Liebe zum Detail.</p>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="wandfolierung-bad-poster.jpg" width="848" height="480">
+          <source src="wandfolierung-bad.mp4" type="video/mp4">
+          Dein Browser kann dieses Video nicht abspielen.
+        </video>
       </div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="split-grid">
-        <div class="video-frame video-side">
-          <video controls playsinline preload="metadata" poster="wandfolierung-bad-poster.jpg" width="848" height="480">
-            <source src="wandfolierung-bad.mp4" type="video/mp4">
-            Dein Browser kann dieses Video nicht abspielen.
-          </video>
-        </div>
-        <div>
-          <h2 class="side-h">So arbeite ich:</h2>
-          <p>Schau dir an, wie aus einem Badezimmer mit alten Fliesen ein frischer Raum wird. Jede Fläche bekommt mit der Folie ein neues Gesicht, Schritt für Schritt und mit viel Sorgfalt und Liebe zum Detail.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section pb-tight">
     <div class="wrap">
       <h2>Was ich mache:</h2>
@@ -165,6 +165,26 @@
   </div>
 </footer>
 
+<script>
+  // Startseite: Folien-Slider mit Seitenzahlen (Anfrage / Kalkulator)
+  (function () {
+    var tabs = document.querySelectorAll('.slide-tab');
+    var slides = document.querySelectorAll('.slide');
+    var current = 0, timer = null;
+    function show(i) {
+      current = i;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      slides.forEach(function (s, k) { s.hidden = k !== i; });
+    }
+    function next() { show((current + 1) % slides.length); }
+    function start() { stop(); timer = setInterval(next, 8000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(Number(t.getAttribute('data-idx'))); stop(); });
+    });
+    if (slides.length > 1) start();
+  })();
+</script>
 <script src="main.js?v=2" defer></script>
 </body>
 </html>
