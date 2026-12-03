@@ -109,6 +109,14 @@ p { margin: 0 0 1em; }
 .hero { padding: 56px 0 40px; background: transparent; }
 .hero-grid { display: grid; gap: 32px; align-items: start; }
 .video-side { margin: 0; max-width: none; }
+/* Kollektion: Kategorien anklickbar, beim Überfahren heben sie sich hervor */
+a.cat-card { transition: transform .2s, box-shadow .2s, background .2s, border-color .2s; border: 1px solid var(--line); }
+a.cat-card:hover, a.cat-card:focus-visible { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(31,42,54,.16); background: var(--blue-soft); border-color: var(--blue); outline: none; }
+a.cat-card:hover h3, a.cat-card:focus-visible h3 { color: var(--blue-dark); }
+a.cat-card .icon { transition: transform .2s; }
+a.cat-card:hover .icon { transform: scale(1.12); }
+.cat-link { display: block; margin-top: 8px; font-size: .85rem; color: var(--blue-dark); opacity: .8; }
+a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
 /* Video randlos über die volle Seitenbreite */
 .video-full { width: 100%; max-width: none; margin: 0 0 8px; padding: 0; border: 0; border-radius: 18px; box-shadow: none; overflow: hidden; background: #000; }
 .video-full video { display: block; width: 100%; height: auto; border-radius: 18px; }
