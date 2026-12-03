@@ -135,6 +135,7 @@
           <div class="vid-cover" id="vid-cover" aria-hidden="true"><img src="wandfolierung-bad-cover.jpg" alt=""></div>
           <button type="button" class="vid-big" id="vid-big" aria-label="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
           <div class="vid-flash" id="vid-flash" aria-hidden="true"></div>
+          <div class="vid-hit" id="vid-hit" aria-hidden="true"></div>
         </div>
     </div>
   </section>
@@ -243,10 +244,7 @@
     }
     function hideStart() { cover.classList.add('gone'); big.classList.add('gone'); }
     big.addEventListener('click', function (e) { e.stopPropagation(); v.play(); hideStart(); });
-    wrap.addEventListener('click', function (e) {
-      if (e.target.closest('.vid-big')) return;
-      var r = wrap.getBoundingClientRect();
-      if (e.clientY > r.bottom - 52) return; // Leiste unten mit Zeitanzeige nicht abfangen
+    document.getElementById('vid-hit').addEventListener('click', function (e) {
       if (v.paused) { v.play(); hideStart(); showFlash(PLAY, 1500); }
       else { v.pause(); showFlash(PAUSE, 2500); }
     });
