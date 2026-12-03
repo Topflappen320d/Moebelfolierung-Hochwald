@@ -55,7 +55,12 @@
             <button type="button" class="muster-close" aria-label="Schließen">&times;</button>
           </div>
           <p class="hint">Wähle die Referenzen aus, die du als handgroßes Muster möchtest. Du kannst auch mehrere auswählen.</p>
-          <input type="search" id="muster-suche" placeholder="Suchen, z. B. Walnut oder Matt" aria-label="Referenzen suchen">
+          <input type="search" id="muster-suche" placeholder="Suchen, z. B. Walnut oder Stein" aria-label="Referenzen suchen">
+          <div class="muster-filter">
+            <label>Family <select id="muster-f-family"><option value="">alle</option></select></label>
+            <label>Finish <select id="muster-f-finish"><option value="">alle</option></select></label>
+            <label>Textur <select id="muster-f-texture"><option value="">alle</option></select></label>
+          </div>
           <div class="muster-list" id="muster-list"></div>
           <div class="muster-foot">
             <span id="muster-anzahl">0 ausgewählt</span>
@@ -63,9 +68,9 @@
           </div>
         </div>
       </div>
-      <script src="muster-daten.js?v=1"></script>
+      <script src="muster-daten.js?v=2"></script>
       <script>
-        // Muster-Auswahl (erste Version): Referenzen nach Kategorie, Suche, Auswahl, E-Mail
+        // Muster-Auswahl: Referenzen nach Family gruppiert, Filter (Family, Finish, Textur), Suche, Auswahl, E-Mail
         (function () {
           var data = window.MUSTER_DATA || [];
           var modal = document.getElementById('muster-modal');
@@ -73,32 +78,63 @@
           var search = document.getElementById('muster-suche');
           var count = document.getElementById('muster-anzahl');
           var send = document.getElementById('muster-senden');
+          var fFamily = document.getElementById('muster-f-family');
+          var fFinish = document.getElementById('muster-f-finish');
+          var fTexture = document.getElementById('muster-f-texture');
           var chosen = {};
 
-          function label(it) { return it.name + ' (' + [it.color, it.finish].filter(Boolean).join(', ') + ')'; }
+          function uniq(key) {
+            var seen = {};
+            data.forEach(function (it) { if (it[key]) seen[it[key]] = true; });
+            return Object.keys(seen).sort();
+          }
+          function fillSelect(sel, values) {
+            values.forEach(function (v) {
+              var o = document.createElement('option');
+              o.value = v; o.textContent = v; sel.appendChild(o);
+            });
+          }
+          fillSelect(fFamily, uniq('family'));
+          fillSelect(fFinish, uniq('finish'));
+          fillSelect(fTexture, uniq('texture'));
+
+          function label(it) {
+            return it.group + ' · ' + it.name + ' (' + [it.color, it.finish, it.texture].filter(Boolean).join(', ') + ')';
+          }
+
+          function matches(it) {
+            var q = (search.value || '').toLowerCase();
+            if (fFamily.value && it.family !== fFamily.value) return false;
+            if (fFinish.value && it.finish !== fFinish.value) return false;
+            if (fTexture.value && it.texture !== fTexture.value) return false;
+            if (q) {
+              var s = (it.id + ' ' + it.group + ' ' + it.name + ' ' + it.family + ' ' + it.color + ' ' + it.finish + ' ' + it.texture).toLowerCase();
+              if (s.indexOf(q) === -1) return false;
+            }
+            return true;
+          }
 
           function render() {
-            var q = (search.value || '').toLowerCase();
-            var html = '';
             var groups = {};
             data.forEach(function (it) {
-              var s = (it.name + ' ' + it.family + ' ' + it.color + ' ' + it.finish + ' ' + it.id).toLowerCase();
-              if (q && s.indexOf(q) === -1) return;
-              (groups[it.family || 'Sonstige'] = groups[it.family || 'Sonstige'] || []).push(it);
+              if (!matches(it)) return;
+              var f = it.family || 'Sonstige';
+              (groups[f] = groups[f] || []).push(it);
             });
+            var html = '';
             Object.keys(groups).sort().forEach(function (f) {
-              html += '<h3 class="muster-group">' + f + '</h3>';
+              html += '<h3 class="muster-group">' + f + ' (' + groups[f].length + ')</h3>';
               groups[f].forEach(function (it) {
                 var id = 'm-' + it.id;
                 html += '<label class="muster-item" for="' + id + '"><input type="checkbox" id="' + id + '" value="' + it.id + '"' + (chosen[it.id] ? ' checked' : '') + '> <span>' + label(it) + '</span></label>';
               });
             });
-            list.innerHTML = html || '<p class="hint">Keine Referenz gefunden.</p>';
+            list.innerHTML = html || '<p class="hint">Keine Referenz gefunden. Bitte Filter zurücksetzen.</p>';
           }
 
           function update() {
             var n = Object.keys(chosen).length;
-            count.textContent = n + (n === 1 ? ' ausgewählt' : ' ausgewählt');
+            count.textContent = n + ' ausgewählt';
             send.disabled = n === 0;
           }
 
@@ -110,6 +146,7 @@
           modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
           document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
           search.addEventListener('input', render);
+          [fFamily, fFinish, fTexture].forEach(function (s) { s.addEventListener('change', render); });
 
           list.addEventListener('change', function (e) {
             if (e.target.type !== 'checkbox') return;
@@ -118,7 +155,7 @@
           });
 
           send.addEventListener('click', function () {
-            var lines = data.filter(function (it) { return chosen[it.id]; }).map(function (it) { return '- ' + it.id + ' ' + label(it); });
+            var lines = data.filter(function (it) { return chosen[it.id]; }).map(function (it) { return '- ' + it.group + ' ' + it.name + ' (Nr. ' + it.id + ', ' + [it.family, it.color, it.finish, it.texture].filter(Boolean).join(', ') + ')'; });
             var body = 'Hallo Christophe,\n\nich möchte folgende Muster bestellen:\n\n' + lines.join('\n') + '\n\nVielen Dank!';
             window.location.href = 'mailto:info@moebelfolierung-hochwald.com?subject=' + encodeURIComponent('Musterbestellung') + '&body=' + encodeURIComponent(body);
           });

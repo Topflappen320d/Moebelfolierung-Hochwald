@@ -125,6 +125,9 @@ a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
 .muster-head h2 { margin: 0; font-size: 1.15rem; }
 .muster-close { background: none; border: 0; font-size: 1.7rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
 .muster-card input[type="search"] { width: 100%; padding: 10px 12px; border: 1px solid #C5CDD6; border-radius: 8px; font: inherit; margin: 6px 0 10px; }
+.muster-filter { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 8px; }
+.muster-filter label { font-size: .85rem; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+.muster-filter select { padding: 6px 8px; border: 1px solid #C5CDD6; border-radius: 8px; font: inherit; font-size: .9rem; background: #fff; }
 .muster-list { overflow-y: auto; flex: 1; min-height: 200px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; }
 .muster-group { font-size: .9rem; color: var(--blue-dark); margin: 12px 0 4px; }
 .muster-item { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: .92rem; cursor: pointer; }
