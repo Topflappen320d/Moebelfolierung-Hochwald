@@ -214,6 +214,15 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); outl
 .calc-table input { padding: 8px 10px; }
 .calc-table .qty { width: 80px; }
 .calc-table .dim { width: 140px; min-width: 120px; }
+/* Hinweis-Pop-up: Kalkulator noch in Entwicklung */
+.dev-popup { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(31,42,54,.5); }
+.dev-popup[hidden] { display: none; }
+.dev-card { background: #fff; border-radius: 18px; padding: 24px; max-width: 460px; width: 100%; box-shadow: 0 18px 44px rgba(31,42,54,.25); }
+.dev-card h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.dev-card p { margin: 0 0 6px; }
+.dev-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.dev-close { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font: inherit; color: var(--blue-dark); cursor: pointer; }
+.dev-close:hover { background: var(--blue-soft); }
 /* Kalkulator: Auswahl per Kachel-Fläche */
 .pick {
   display: flex; align-items: center; gap: 8px; width: 100%; min-width: 150px; min-height: 42px;

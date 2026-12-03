@@ -159,6 +159,27 @@
   </div>
 </footer>
 
+<div class="dev-popup" id="dev-popup" role="dialog" aria-modal="true" aria-labelledby="dev-title">
+  <div class="dev-card">
+    <h2 id="dev-title">Der Kalkulator ist noch in Entwicklung</h2>
+    <p>Er ist noch nicht nutzbar. Bitte sende deine Anfrage per WhatsApp oder per E-Mail an <strong>info@moebelfolierung-hochwald.com</strong>. Ich melde mich dann bei dir.</p>
+    <div class="dev-actions">
+      <a class="btn-wa" href="https://wa.me/4915121994981" target="_blank" rel="noopener">WhatsApp schreiben</a>
+      <a class="btn" href="mailto:info@moebelfolierung-hochwald.com">E-Mail schreiben</a>
+    </div>
+    <button type="button" class="dev-close">Verstanden</button>
+  </div>
+</div>
+<script>
+  // Hinweis: Kalkulator noch in Entwicklung
+  (function () {
+    var pop = document.getElementById('dev-popup');
+    function close() { pop.hidden = true; }
+    pop.querySelector('.dev-close').addEventListener('click', close);
+    pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
 <script src="main.js?v=2" defer></script>
 </body>
 </html>
