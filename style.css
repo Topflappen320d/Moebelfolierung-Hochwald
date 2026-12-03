@@ -117,6 +117,25 @@ a.cat-card .icon { transition: transform .2s; }
 a.cat-card:hover .icon { transform: scale(1.12); }
 .cat-link { display: block; margin-top: 8px; font-size: .85rem; color: var(--blue-dark); opacity: .8; }
 a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
+/* Muster bestellen: Auswahl-Fenster in Logo-Farben */
+.muster-card { background: linear-gradient(170deg, #FFFFFF 0%, #EEF5F8 60%, #DCEBF2 100%); border: 1px solid #B9D3DF; }
+.muster-head { padding: 4px 4px 10px; border-bottom: 2px solid #98C0D0; margin-bottom: 10px; }
+.muster-head h2 { color: var(--blue-dark); font-size: 1.25rem; }
+.muster-close { color: var(--blue-dark); }
+.muster-card .hint { color: var(--ink-soft); margin: 0 0 10px; }
+.muster-card input[type="search"] { background: #fff; border: 1px solid #98C0D0; border-radius: 999px; padding: 10px 16px; }
+.muster-card input[type="search"]:focus { outline: 2px solid #98C0D0; border-color: var(--blue-dark); }
+.muster-filter label { color: var(--blue-dark); font-weight: 600; }
+.muster-filter select { border: 1px solid #98C0D0; border-radius: 999px; padding: 6px 12px; background: #fff; color: var(--ink); }
+.muster-list { background: #fff; border: 1px solid #B9D3DF; border-radius: 14px; padding: 8px 14px; }
+.muster-group { display: inline-block; background: #98C0D0; color: #fff; border-radius: 999px; padding: 3px 12px; font-size: .85rem; font-weight: 600; margin: 12px 0 6px; }
+.muster-item { border-radius: 8px; padding: 6px 8px; transition: background .15s; }
+.muster-item:hover { background: var(--blue-soft); }
+.muster-item input[type="checkbox"] { accent-color: var(--blue-dark); width: 16px; height: 16px; }
+.muster-foot #muster-anzahl { color: var(--blue-dark); font-weight: 600; background: #fff; border: 1px solid #98C0D0; border-radius: 999px; padding: 4px 12px; font-size: .9rem; }
+.muster-foot .btn { border-radius: 999px; }
+#muster-step2 .field label { color: var(--blue-dark); font-weight: 600; }
+#muster-step2 input, #muster-step2 textarea { background: #fff; border: 1px solid #98C0D0; border-radius: 10px; }
 /* Muster bestellen: Auswahl-Fenster */
 .muster-modal { position: fixed; inset: 0; z-index: 80; background: rgba(31,42,54,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .muster-modal[hidden] { display: none; }
