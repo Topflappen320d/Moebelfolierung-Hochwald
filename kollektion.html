@@ -161,7 +161,7 @@
           }
           function update() {
             var n = Object.keys(chosen).length;
-            count.textContent = n + ' ausgewählt';
+            count.textContent = n + ' von ' + MAX_MUSTER + ' ausgewählt';
             weiter.disabled = n === 0;
           }
           function chosenList() { return data.filter(function (it) { return chosen[it.id]; }); }
@@ -175,9 +175,19 @@
           document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
           search.addEventListener('input', render);
           [fFamily, fFinish, fTexture].forEach(function (s) { s.addEventListener('change', render); });
+          var MAX_MUSTER = 10;
           list.addEventListener('change', function (e) {
             if (e.target.type !== 'checkbox') return;
-            if (e.target.checked) chosen[e.target.value] = true; else delete chosen[e.target.value];
+            if (e.target.checked) {
+              if (Object.keys(chosen).length >= MAX_MUSTER) {
+                e.target.checked = false;
+                count.textContent = 'Maximal ' + MAX_MUSTER + ' Muster auswählbar';
+                return;
+              }
+              chosen[e.target.value] = true;
+            } else {
+              delete chosen[e.target.value];
+            }
             update();
           });
 
