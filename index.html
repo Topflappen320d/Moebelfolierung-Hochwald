@@ -192,26 +192,36 @@
 </footer>
 
 <script>
-  // Startseite: Karussell mit gleitendem Wechsel, Punkten und Automatik
+  // Startseite: Karussell mit gleitendem Wechsel, Titel-Leiste, Pfeilen, Balken und Automatik
   (function () {
     var track = document.querySelector('.home-slides .slider-track');
     var slides = document.querySelectorAll('.home-slides .slide');
-    var dots = document.querySelectorAll('.home-slider-dot, .slider-dot');
+    var dots = document.querySelectorAll('.home-slides .slider-dot');
+    var arrows = document.querySelectorAll('.home-slides .slider-arrow');
+    var title = document.querySelector('.home-slides .slider-title');
     var box = document.querySelector('.home-slides');
     var cur = 0, timer = null;
+
     function go(i) {
       cur = (i + slides.length) % slides.length;
       track.style.transform = 'translateX(' + (-cur * 100) + '%)';
       dots.forEach(function (d, k) { d.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+      var h = slides[cur].querySelector('h1, h2');
+      if (title && h) title.textContent = h.textContent;
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() { stop(); timer = setInterval(function () { go(cur + 1); }, 6000); }
-    arrows.forEach(function (a) {\n      a.addEventListener('click', function () { go(cur + Number(a.getAttribute('data-dir'))); start(); });\n    });\n    dots.forEach(function (d) {
+
+    arrows.forEach(function (a) {
+      a.addEventListener('click', function () { go(cur + Number(a.getAttribute('data-dir'))); start(); });
+    });
+    dots.forEach(function (d) {
       d.addEventListener('click', function () { go(Number(d.getAttribute('data-idx'))); start(); });
     });
     box.addEventListener('mouseenter', stop);
     box.addEventListener('mouseleave', start);
-    var title = document.querySelector('.slider-title');\n    var _go = go;\n    go = function (i) { _go(i); var h = slides[cur].querySelector('h1, h2'); if (title && h) title.textContent = h.textContent; };\n    go(0);
+
+    go(0);
     if (slides.length > 1) start();
   })();
 </script>
