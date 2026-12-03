@@ -148,6 +148,7 @@ a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
 .muster-filter label { font-size: .85rem; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
 .muster-filter select { padding: 6px 8px; border: 1px solid #C5CDD6; border-radius: 8px; font: inherit; font-size: .9rem; background: #fff; }
 #muster-step1, #muster-step2 { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+#muster-step1[hidden], #muster-step2[hidden] { display: none; }
 #muster-step2 { overflow-y: auto; }
 #muster-step2 .field { margin-bottom: 10px; }
 #muster-step2 .check { display: flex; gap: 8px; align-items: flex-start; }
