@@ -109,6 +109,9 @@ p { margin: 0 0 1em; }
 .hero { padding: 56px 0 40px; background: transparent; }
 .hero-grid { display: grid; gap: 32px; align-items: start; }
 .video-side { margin: 0; max-width: none; }
+/* Video randlos über die volle Seitenbreite */
+.video-full { width: 100vw; max-width: none; position: relative; left: 50%; transform: translateX(-50%); margin: 0 0 8px; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #000; }
+.video-full video { display: block; width: 100%; height: auto; border-radius: 0; }
 /* Bild/Video links, Text rechts – kompakter als das Startbild */
 .split-grid { display: grid; gap: 24px; align-items: start; }
 .split-grid > .hero-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
