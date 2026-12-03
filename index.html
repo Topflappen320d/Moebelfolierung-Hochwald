@@ -115,15 +115,16 @@
           </div>
         </div>
       </div>
-      <div class="slider-nav">
+      <div class="slider-bar">
         <button type="button" class="slider-arrow" data-dir="-1" aria-label="Vorherige Folie">&#8249;</button>
-        <div class="slider-dots">
-          <button type="button" class="slider-dot" data-idx="0" aria-label="Folie 1 zeigen" aria-current="true"></button>
-          <button type="button" class="slider-dot" data-idx="1" aria-label="Folie 2 zeigen" aria-current="false"></button>
-          <button type="button" class="slider-dot" data-idx="2" aria-label="Folie 3 zeigen" aria-current="false"></button>
-          <button type="button" class="slider-dot" data-idx="3" aria-label="Folie 4 zeigen" aria-current="false"></button>
-        </div>
+        <span class="slider-title" aria-live="polite">Große Auswahl</span>
         <button type="button" class="slider-arrow" data-dir="1" aria-label="Nächste Folie">&#8250;</button>
+      </div>
+      <div class="slider-dots">
+        <button type="button" class="slider-dot" data-idx="0" aria-label="Folie 1 zeigen" aria-current="true"></button>
+        <button type="button" class="slider-dot" data-idx="1" aria-label="Folie 2 zeigen" aria-current="false"></button>
+        <button type="button" class="slider-dot" data-idx="2" aria-label="Folie 3 zeigen" aria-current="false"></button>
+        <button type="button" class="slider-dot" data-idx="3" aria-label="Folie 4 zeigen" aria-current="false"></button>
       </div>
     </div>
   </section>
@@ -210,7 +211,7 @@
     });
     box.addEventListener('mouseenter', stop);
     box.addEventListener('mouseleave', start);
-    go(0);
+    var title = document.querySelector('.slider-title');\n    var _go = go;\n    go = function (i) { _go(i); var h = slides[cur].querySelector('h1, h2'); if (title && h) title.textContent = h.textContent; };\n    go(0);
     if (slides.length > 1) start();
   })();
 </script>

@@ -150,13 +150,17 @@ body.view-desktop .split-grid { grid-template-columns: minmax(0, 380px) 1fr; }
 }
 .slider-dots { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
 /* Navigation: Pfeile links/rechts und breite Balken als Fortschritt */
-.slider-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
-.slider-arrow {
-  width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--blue-dark); color: #fff;
-  font-size: 1.7rem; line-height: 1; cursor: pointer; flex: 0 0 46px; box-shadow: 0 4px 12px rgba(79,127,149,.3);
-  transition: background .2s, transform .15s;
+/* Leiste unter dem Slider: Pfeile links/rechts, Titel der Folie in der Mitte */
+.slider-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 14px; padding: 4px 6px; border-radius: 999px; background: #98C0D0; color: var(--ink);
 }
-.slider-arrow:hover { background: #3B6679; transform: scale(1.05); }
+.slider-title { font-size: .9rem; font-weight: 600; text-align: center; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slider-arrow {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--ink);
+  font-size: 1.5rem; line-height: 1; cursor: pointer; flex: 0 0 40px; transition: background .2s;
+}
+.slider-arrow:hover { background: rgba(255,255,255,.45); }
 .slider-arrow:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .slider-dots { display: flex; gap: 6px; }
 .slider-dot {
