@@ -120,7 +120,7 @@ a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
 /* Muster bestellen: Auswahl-Fenster */
 .muster-modal { position: fixed; inset: 0; z-index: 80; background: rgba(31,42,54,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .muster-modal[hidden] { display: none; }
-.muster-card { background: #fff; border-radius: 18px; padding: 20px; width: min(640px, 100%); max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 18px 44px rgba(31,42,54,.25); }
+.muster-card { background: #fff; border-radius: 18px; padding: 20px; width: min(920px, 100%); max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 44px rgba(31,42,54,.25); }
 .muster-head { display: flex; align-items: center; justify-content: space-between; }
 .muster-head h2 { margin: 0; font-size: 1.15rem; }
 .muster-close { background: none; border: 0; font-size: 1.7rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
@@ -128,10 +128,11 @@ a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
 .muster-filter { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 8px; }
 .muster-filter label { font-size: .85rem; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
 .muster-filter select { padding: 6px 8px; border: 1px solid #C5CDD6; border-radius: 8px; font: inherit; font-size: .9rem; background: #fff; }
+#muster-step1, #muster-step2 { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 #muster-step2 { overflow-y: auto; }
 #muster-step2 .field { margin-bottom: 10px; }
 #muster-step2 .check { display: flex; gap: 8px; align-items: flex-start; }
-.muster-list { overflow-y: auto; flex: 1; min-height: 200px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; }
+.muster-list { overflow-y: auto; flex: 1 1 auto; min-height: 0; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; }
 .muster-group { font-size: .9rem; color: var(--blue-dark); margin: 12px 0 4px; }
 .muster-item { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: .92rem; cursor: pointer; }
 .muster-item input { margin-top: 4px; }
