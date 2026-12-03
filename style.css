@@ -137,6 +137,11 @@ a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
 .btn-ico { width: 18px; height: 18px; vertical-align: -3px; margin-right: 8px; }
 #muster-step2 .field label { color: var(--blue-dark); font-weight: 600; }
 #muster-step2 input, #muster-step2 textarea { background: #fff; border: 1px solid #98C0D0; border-radius: 10px; }
+.thx-popup { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(31,42,54,.45); }
+.thx-popup[hidden] { display: none; }
+.thx-card { background: linear-gradient(170deg, #FFFFFF, #EEF5F8); border: 1px solid #98C0D0; border-radius: 18px; padding: 26px 24px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 18px 44px rgba(31,42,54,.25); }
+.thx-smile { font-size: 3.2rem; line-height: 1; margin-bottom: 8px; }
+.thx-card p { margin: 0 0 16px; color: var(--ink); }
 /* Muster bestellen: Auswahl-Fenster */
 .muster-modal { position: fixed; inset: 0; z-index: 80; background: rgba(31,42,54,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .muster-modal[hidden] { display: none; }

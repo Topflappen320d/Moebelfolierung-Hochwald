@@ -94,7 +94,13 @@
           </form>
         </div>
       </div>
-      <script src="muster-daten.js?v=2"></script>
+      <div class="thx-popup" id="thx-popup" hidden>
+        <div class="thx-card" role="dialog" aria-modal="true" aria-labelledby="thx-text">
+          <div class="thx-smile" aria-hidden="true">😊</div>
+          <p id="thx-text">Vielen Dank, deine Musterbestellung ist angekommen. Ich melde mich bei dir.</p>
+          <button type="button" class="btn" id="thx-close">Schließen</button>
+        </div>
+      </div>      <script src="muster-daten.js?v=2"></script>
       <script>
         // Muster-Auswahl: deutsche Begriffe, Suche mit Synonymen (Stein/Stone, Stahl/Steel), Filter, Anfrage per Formular
         (function () {
@@ -122,6 +128,10 @@
           var step1 = document.getElementById('muster-step1');
           var step2 = document.getElementById('muster-step2');
           var chosen = {};
+          var thx = document.getElementById('thx-popup');
+          var thxClose = document.getElementById('thx-close');
+          thxClose.addEventListener('click', function () { thx.hidden = true; });
+          thx.addEventListener('click', function (e) { if (e.target === thx) thx.hidden = true; });
 
           function uniq(key) { var s = {}; data.forEach(function (it) { if (it[key]) s[it[key]] = true; }); return Object.keys(s).sort(); }
           function fill(sel, values, map) {
@@ -215,7 +225,7 @@
             fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
               .then(function (r) { return r.json(); })
               .then(function (j) {
-                if (j.success) { status.textContent = 'Vielen Dank! Deine Musterbestellung ist angekommen. Ich melde mich bei dir.'; step2.reset(); chosen = {}; render(); update(); }
+                if (j.success) { step2.reset(); chosen = {}; render(); update(); status.textContent = ''; modal.hidden = true; step1.hidden = false; step2.hidden = true; thx.hidden = false; thxClose.focus(); }
                 else { status.textContent = 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib mir direkt.'; }
               })
               .catch(function () { status.textContent = 'Keine Verbindung. Bitte versuch es später noch einmal.'; })
