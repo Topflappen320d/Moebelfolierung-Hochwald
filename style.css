@@ -220,7 +220,15 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); outl
 .dev-card { background: #fff; border-radius: 18px; padding: 24px; max-width: 460px; width: 100%; box-shadow: 0 18px 44px rgba(31,42,54,.25); }
 .dev-card h2 { margin: 0 0 10px; font-size: 1.15rem; }
 .dev-card p { margin: 0 0 6px; }
-.dev-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.dev-actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 12px; margin: 18px 0 6px; }
+.dev-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.dev-icon:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(31,42,54,.2); }
+.dev-icon svg { width: 26px; height: 26px; }
+.dev-wa { background: #25D366; color: #fff; }
+.dev-wa svg { fill: #fff; }
+.dev-mail { background: var(--blue-dark); color: #fff; }
+.dev-mail svg { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dev-actions .dev-close { height: 56px; }
 .dev-close { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font: inherit; color: var(--blue-dark); cursor: pointer; }
 .dev-close:hover { background: var(--blue-soft); }
 /* Kalkulator: Auswahl per Kachel-Fläche */
