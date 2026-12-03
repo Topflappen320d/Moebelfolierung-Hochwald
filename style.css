@@ -141,6 +141,7 @@ body.view-desktop .split-grid { grid-template-columns: minmax(0, 380px) 1fr; }
           mask-image: linear-gradient(to right, #000 45%, transparent 100%);
 }
 .slide-copy { position: relative; z-index: 1; margin-left: auto; width: 52%; }
+.slide-big { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; margin-bottom: .35em; }
 /* Farbton aus dem Foto (Holz, Beige) über den ganzen Slider */
 .slider { position: relative; }
 .slider::after {
