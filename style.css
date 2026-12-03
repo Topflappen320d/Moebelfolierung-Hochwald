@@ -508,3 +508,19 @@ body::before {
 .btn-lg { display: inline-flex; align-items: center; justify-content: center; min-width: 280px; min-height: 58px; padding: 10px 26px; font-size: 1rem; }
 .vid-wm { position: absolute; top: 9%; left: 50%; transform: translateX(-50%); width: 34%; max-width: 360px; height: auto; z-index: 2; opacity: .92; filter: drop-shadow(0 2px 10px rgba(31,42,54,.35)); background: rgba(255,255,255,.55); border-radius: 14px; padding: 10px 14px; box-sizing: content-box; }
 .vid-cover img.vid-wm { position: absolute; top: 10%; left: 50%; transform: translateX(-50%); width: 36%; max-width: 380px; height: auto; object-fit: initial; z-index: 2; background: rgba(255,255,255,.82); border-radius: 16px; padding: 14px 18px; box-sizing: border-box; box-shadow: 0 8px 24px rgba(31,42,54,.25); }
+/* Mobil: Kalkulator-Elemente als Karten untereinander statt breite Tabelle */
+#elemente td { position: relative; }
+@media (max-width: 719px) {
+  #elemente thead { display: none; }
+  #elemente, #elemente tbody { display: block; width: 100%; }
+  #elemente tbody tr:not(.ghost-tr) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: #fff; position: relative; }
+  #elemente tbody tr.ghost-tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; margin-bottom: 10px; }
+  #elemente td { display: block; padding: 0; border: 0; min-width: 0; }
+  #elemente td:nth-child(4), #elemente td:nth-child(5) { grid-column: 1 / -1; }
+  #elemente td:last-child { position: absolute; top: 4px; right: 4px; width: auto; }
+  #elemente td:last-child .rm { font-size: 1.4rem; padding: 4px 8px; }
+  #elemente input { width: 100%; box-sizing: border-box; min-width: 0; }
+  #elemente .qty, #elemente .dim { width: 100% !important; min-width: 0 !important; }
+  #elemente .pick { min-width: 0; width: 100%; }
+  #elemente td:last-child:empty { display: none; }
+}
