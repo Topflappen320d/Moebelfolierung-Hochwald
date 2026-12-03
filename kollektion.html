@@ -222,8 +222,8 @@
             });
             fd.append('muster', items);
             btn.disabled = true; status.textContent = 'Wird gesendet …';
-            fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
-              .then(function (r) { return r.json(); })
+            fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+              .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
               .then(function (j) {
                 if (j.success) { step2.reset(); chosen = {}; render(); update(); status.textContent = ''; modal.hidden = true; step1.hidden = false; step2.hidden = true; thx.hidden = false; thxClose.focus(); }
                 else { status.textContent = 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib mir direkt.'; }
