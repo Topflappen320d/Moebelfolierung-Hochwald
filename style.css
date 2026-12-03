@@ -134,6 +134,7 @@ a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
 .muster-item input[type="checkbox"] { accent-color: var(--blue-dark); width: 16px; height: 16px; }
 .muster-foot #muster-anzahl { color: var(--blue-dark); font-weight: 600; background: #fff; border: 1px solid #98C0D0; border-radius: 999px; padding: 4px 12px; font-size: .9rem; }
 .muster-foot .btn { border-radius: 999px; }
+.btn-ico { width: 18px; height: 18px; vertical-align: -3px; margin-right: 8px; }
 #muster-step2 .field label { color: var(--blue-dark); font-weight: 600; }
 #muster-step2 input, #muster-step2 textarea { background: #fff; border: 1px solid #98C0D0; border-radius: 10px; }
 /* Muster bestellen: Auswahl-Fenster */
