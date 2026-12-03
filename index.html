@@ -115,11 +115,15 @@
           </div>
         </div>
       </div>
-      <div class="slider-dots">
-        <button type="button" class="slider-dot" data-idx="0" aria-label="Folie 1 zeigen" aria-current="true"></button>
-        <button type="button" class="slider-dot" data-idx="1" aria-label="Folie 2 zeigen" aria-current="false"></button>
-        <button type="button" class="slider-dot" data-idx="2" aria-label="Folie 3 zeigen" aria-current="false"></button>
-        <button type="button" class="slider-dot" data-idx="3" aria-label="Folie 4 zeigen" aria-current="false"></button>
+      <div class="slider-nav">
+        <button type="button" class="slider-arrow" data-dir="-1" aria-label="Vorherige Folie">&#8249;</button>
+        <div class="slider-dots">
+          <button type="button" class="slider-dot" data-idx="0" aria-label="Folie 1 zeigen" aria-current="true"></button>
+          <button type="button" class="slider-dot" data-idx="1" aria-label="Folie 2 zeigen" aria-current="false"></button>
+          <button type="button" class="slider-dot" data-idx="2" aria-label="Folie 3 zeigen" aria-current="false"></button>
+          <button type="button" class="slider-dot" data-idx="3" aria-label="Folie 4 zeigen" aria-current="false"></button>
+        </div>
+        <button type="button" class="slider-arrow" data-dir="1" aria-label="Nächste Folie">&#8250;</button>
       </div>
     </div>
   </section>
@@ -201,7 +205,7 @@
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() { stop(); timer = setInterval(function () { go(cur + 1); }, 6000); }
-    dots.forEach(function (d) {
+    arrows.forEach(function (a) {\n      a.addEventListener('click', function () { go(cur + Number(a.getAttribute('data-dir'))); start(); });\n    });\n    dots.forEach(function (d) {
       d.addEventListener('click', function () { go(Number(d.getAttribute('data-idx'))); start(); });
     });
     box.addEventListener('mouseenter', stop);
