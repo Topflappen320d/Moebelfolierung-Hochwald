@@ -127,10 +127,10 @@ body.view-desktop .split-grid { grid-template-columns: minmax(0, 380px) 1fr; }
 /* Karussell: Folien gleiten nacheinander durch */
 .slider {
   overflow: hidden; background: #fff; border: 1px solid #B9D3DF; border-radius: 18px;
-  box-shadow: 0 12px 30px rgba(31,42,54,.12); padding: 24px;
+  box-shadow: 0 12px 30px rgba(31,42,54,.12);
 }
 .slider-track { display: flex; transition: transform .8s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
-.slide { flex: 0 0 100%; min-width: 0; }
+.slide { flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 24px; }
 .slider-dots { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
 .slider-dot {
   width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px;
@@ -283,7 +283,8 @@ body.view-desktop .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   .menu-grid { grid-template-columns: 1fr; }
   .menu-panel { width: 92vw; max-height: 75vh; overflow-y: auto; }
   body:not(.view-desktop) .header-inner { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
-  body:not(.view-desktop) .slider { padding: 14px; border-radius: 14px; }
+  body:not(.view-desktop) .slide { padding: 14px; }
+  body:not(.view-desktop) .slider { border-radius: 14px; }
   body:not(.view-desktop) .slide .split-grid { gap: 16px; }
   body:not(.view-desktop) .brand img { height: 64px; }
   body:not(.view-desktop) .header-actions { gap: 8px; }
