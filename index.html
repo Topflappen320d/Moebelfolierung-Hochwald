@@ -127,12 +127,15 @@
     <div class="wrap">
       <h2>So arbeite ich:</h2>
       <p>Schau dir an, wie aus einem Badezimmer mit alten Fliesen ein frischer Raum wird. Jede Fläche bekommt mit der Folie ein neues Gesicht, Schritt für Schritt und mit viel Sorgfalt und Liebe zum Detail.</p>
-      <div class="video-full">
-        <video controls playsinline preload="metadata" poster="wandfolierung-bad-poster.jpg" width="848" height="480">
-          <source src="wandfolierung-bad.mp4" type="video/mp4">
-          Dein Browser kann dieses Video nicht abspielen.
-        </video>
-      </div>
+      <div class="video-full vid-wrap" id="vid-wrap">
+          <video id="vid" controls playsinline preload="metadata" width="848" height="480">
+            <source src="wandfolierung-bad.mp4" type="video/mp4">
+            Dein Browser kann dieses Video nicht abspielen.
+          </video>
+          <div class="vid-cover" id="vid-cover" aria-hidden="true"><img src="wandfolierung-bad-cover.jpg" alt=""></div>
+          <button type="button" class="vid-big" id="vid-big" aria-label="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="vid-flash" id="vid-flash" aria-hidden="true"></div>
+        </div>
     </div>
   </section>
   <section class="section pb-tight">
@@ -218,6 +221,36 @@
 
     go(0);
     if (slides.length > 1) start();
+  })();
+</script>
+<script>
+  // Video: Standbild, großer Play-Knopf, Klick ins Video = Play/Pause mit kurzem Symbol
+  (function () {
+    var wrap = document.getElementById('vid-wrap');
+    if (!wrap) return;
+    var v = document.getElementById('vid');
+    var cover = document.getElementById('vid-cover');
+    var big = document.getElementById('vid-big');
+    var flash = document.getElementById('vid-flash');
+    var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
+    var timer = null;
+    function showFlash(icon, ms) {
+      flash.innerHTML = icon;
+      flash.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { flash.classList.remove('show'); }, ms);
+    }
+    function hideStart() { cover.classList.add('gone'); big.classList.add('gone'); }
+    big.addEventListener('click', function (e) { e.stopPropagation(); v.play(); hideStart(); });
+    wrap.addEventListener('click', function (e) {
+      if (e.target.closest('.vid-big')) return;
+      var r = wrap.getBoundingClientRect();
+      if (e.clientY > r.bottom - 52) return; // Leiste unten mit Zeitanzeige nicht abfangen
+      if (v.paused) { v.play(); hideStart(); showFlash(PLAY, 1500); }
+      else { v.pause(); showFlash(PAUSE, 2500); }
+    });
+    v.addEventListener('ended', function () { big.classList.remove('gone'); cover.classList.remove('gone'); });
   })();
 </script>
 <script src="main.js?v=2" defer></script>
