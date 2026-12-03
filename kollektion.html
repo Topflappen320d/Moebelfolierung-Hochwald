@@ -47,6 +47,86 @@
       <h1>Kollektion</h1>
       <p class="lead">Ich arbeite ausschließlich mit Folien von Cover Styl'. In der Kollektion findest du alle Dekore mit Datenblättern.</p>
       <div class="notice"><strong>Bemusterungsservice:</strong> Jede Folie kannst du vorab als handgroßes Muster bestellen. So siehst du das Dekor in Ruhe am eigenen Objekt, kannst es selbst aufkleben und testen, bevor du dich entscheidest. Die Muster kommen direkt ab Werk von Cover Styl' per Post zu dir.</div>
+      <p><button type="button" class="btn" id="muster-open" aria-haspopup="dialog">Muster bestellen</button></p>
+      <div class="muster-modal" id="muster-modal" hidden>
+        <div class="muster-card" role="dialog" aria-modal="true" aria-labelledby="muster-title">
+          <div class="muster-head">
+            <h2 id="muster-title">Muster bestellen</h2>
+            <button type="button" class="muster-close" aria-label="Schließen">&times;</button>
+          </div>
+          <p class="hint">Wähle die Referenzen aus, die du als handgroßes Muster möchtest. Du kannst auch mehrere auswählen.</p>
+          <input type="search" id="muster-suche" placeholder="Suchen, z. B. Walnut oder Matt" aria-label="Referenzen suchen">
+          <div class="muster-list" id="muster-list"></div>
+          <div class="muster-foot">
+            <span id="muster-anzahl">0 ausgewählt</span>
+            <button type="button" class="btn" id="muster-senden" disabled>Auswahl per E-Mail senden</button>
+          </div>
+        </div>
+      </div>
+      <script src="muster-daten.js?v=1"></script>
+      <script>
+        // Muster-Auswahl (erste Version): Referenzen nach Kategorie, Suche, Auswahl, E-Mail
+        (function () {
+          var data = window.MUSTER_DATA || [];
+          var modal = document.getElementById('muster-modal');
+          var list = document.getElementById('muster-list');
+          var search = document.getElementById('muster-suche');
+          var count = document.getElementById('muster-anzahl');
+          var send = document.getElementById('muster-senden');
+          var chosen = {};
+
+          function label(it) { return it.name + ' (' + [it.color, it.finish].filter(Boolean).join(', ') + ')'; }
+
+          function render() {
+            var q = (search.value || '').toLowerCase();
+            var html = '';
+            var groups = {};
+            data.forEach(function (it) {
+              var s = (it.name + ' ' + it.family + ' ' + it.color + ' ' + it.finish + ' ' + it.id).toLowerCase();
+              if (q && s.indexOf(q) === -1) return;
+              (groups[it.family || 'Sonstige'] = groups[it.family || 'Sonstige'] || []).push(it);
+            });
+            Object.keys(groups).sort().forEach(function (f) {
+              html += '<h3 class="muster-group">' + f + '</h3>';
+              groups[f].forEach(function (it) {
+                var id = 'm-' + it.id;
+                html += '<label class="muster-item" for="' + id + '"><input type="checkbox" id="' + id + '" value="' + it.id + '"' + (chosen[it.id] ? ' checked' : '') + '> <span>' + label(it) + '</span></label>';
+              });
+            });
+            list.innerHTML = html || '<p class="hint">Keine Referenz gefunden.</p>';
+          }
+
+          function update() {
+            var n = Object.keys(chosen).length;
+            count.textContent = n + (n === 1 ? ' ausgewählt' : ' ausgewählt');
+            send.disabled = n === 0;
+          }
+
+          function open() { modal.hidden = false; search.focus(); }
+          function close() { modal.hidden = true; }
+
+          document.getElementById('muster-open').addEventListener('click', open);
+          modal.querySelector('.muster-close').addEventListener('click', close);
+          modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+          search.addEventListener('input', render);
+
+          list.addEventListener('change', function (e) {
+            if (e.target.type !== 'checkbox') return;
+            if (e.target.checked) chosen[e.target.value] = true; else delete chosen[e.target.value];
+            update();
+          });
+
+          send.addEventListener('click', function () {
+            var lines = data.filter(function (it) { return chosen[it.id]; }).map(function (it) { return '- ' + it.id + ' ' + label(it); });
+            var body = 'Hallo Christophe,\n\nich möchte folgende Muster bestellen:\n\n' + lines.join('\n') + '\n\nVielen Dank!';
+            window.location.href = 'mailto:info@moebelfolierung-hochwald.com?subject=' + encodeURIComponent('Musterbestellung') + '&body=' + encodeURIComponent(body);
+          });
+
+          render();
+          update();
+        })();
+      </script>
 
 
       <h2>Möbelfolie</h2>
