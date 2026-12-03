@@ -165,8 +165,8 @@ body.view-desktop .split-grid { grid-template-columns: minmax(0, 380px) 1fr; }
 }
 .slider-title { font-size: .9rem; font-weight: 600; text-align: center; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slider-arrow {
-  width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--ink);
-  font-size: 1.5rem; line-height: 1; cursor: pointer; flex: 0 0 40px; transition: background .2s;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; background: transparent; color: var(--blue-dark);
+  font-size: 2.2rem; font-weight: 700; line-height: 1; cursor: pointer; flex: 0 0 48px; transition: background .2s, transform .15s;
 }
 .slider-arrow:hover { background: rgba(255,255,255,.45); }
 .slider-arrow:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
