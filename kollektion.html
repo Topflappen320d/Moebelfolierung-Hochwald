@@ -7,7 +7,7 @@
 <meta name="description" content="Ich arbeite ausschließlich mit Folien von Cover Styl'. Hier geht es zur Kollektion von Cover Styl' mit Folien und Datenblättern.">
 <link rel="canonical" href="https://moebelfolierung-hochwald.com/kollektion.html">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -170,6 +170,7 @@
           function update() {
             var n = Object.keys(chosen).length;
             count.textContent = n + ' von ' + MAX_MUSTER + ' ausgewählt';
+            count.className = n <= 4 ? 'lvl-green' : n <= 6 ? 'lvl-yellow' : n <= 8 ? 'lvl-orange' : 'lvl-red';
             weiter.disabled = n === 0;
           }
           function chosenList() { return data.filter(function (it) { return chosen[it.id]; }); }
@@ -190,6 +191,7 @@
               if (Object.keys(chosen).length >= MAX_MUSTER) {
                 e.target.checked = false;
                 count.textContent = 'Maximal ' + MAX_MUSTER + ' Muster auswählbar';
+                count.className = 'lvl-red';
                 return;
               }
               chosen[e.target.value] = true;

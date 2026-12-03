@@ -501,3 +501,7 @@ body::before {
 .vid-flash svg { width: 36px; height: 36px; fill: currentColor; }
 .vid-flash.show { opacity: 1; }
 .vid-hit { position: absolute; left: 0; right: 0; top: 0; bottom: 52px; z-index: 1; cursor: pointer; }
+.muster-foot #muster-anzahl.lvl-green { background: #B9E5BE; border-color: #6DBF7A; color: #1E5A2A; }
+.muster-foot #muster-anzahl.lvl-yellow { background: #FFE9A3; border-color: #E5B93C; color: #6B4E00; }
+.muster-foot #muster-anzahl.lvl-orange { background: #FFC89A; border-color: #E8823A; color: #7A3300; }
+.muster-foot #muster-anzahl.lvl-red { background: #E8564D; border-color: #C0392B; color: #fff; }
