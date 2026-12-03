@@ -54,73 +54,101 @@
             <h2 id="muster-title">Muster bestellen</h2>
             <button type="button" class="muster-close" aria-label="Schließen">&times;</button>
           </div>
-          <p class="hint">Wähle die Referenzen aus, die du als handgroßes Muster möchtest. Du kannst auch mehrere auswählen.</p>
-          <input type="search" id="muster-suche" placeholder="Suchen, z. B. Walnut oder Stein" aria-label="Referenzen suchen">
-          <div class="muster-filter">
-            <label>Family <select id="muster-f-family"><option value="">alle</option></select></label>
-            <label>Finish <select id="muster-f-finish"><option value="">alle</option></select></label>
-            <label>Textur <select id="muster-f-texture"><option value="">alle</option></select></label>
+
+          <div id="muster-step1">
+            <p class="hint">Wähle die Referenzen aus, die du als handgroßes Muster möchtest. Du kannst auch mehrere auswählen.</p>
+            <input type="search" id="muster-suche" placeholder="Suchen, z. B. Stein, Stahl, Glanz oder Walnut" aria-label="Referenzen suchen">
+            <div class="muster-filter">
+              <label>Familie <select id="muster-f-family"><option value="">alle</option></select></label>
+              <label>Oberfläche <select id="muster-f-finish"><option value="">alle</option></select></label>
+              <label>Textur <select id="muster-f-texture"><option value="">alle</option></select></label>
+            </div>
+            <div class="muster-list" id="muster-list"></div>
+            <div class="muster-foot">
+              <span id="muster-anzahl">0 ausgewählt</span>
+              <button type="button" class="btn" id="muster-weiter" disabled>Weiter zur Anfrage</button>
+            </div>
           </div>
-          <div class="muster-list" id="muster-list"></div>
-          <div class="muster-foot">
-            <span id="muster-anzahl">0 ausgewählt</span>
-            <button type="button" class="btn" id="muster-senden" disabled>Auswahl per E-Mail senden</button>
-          </div>
+
+          <form id="muster-step2" hidden>
+            <p class="hint">Deine Auswahl: <span id="muster-zusammenfassung"></span></p>
+            <div class="grid cols-2">
+              <div class="field"><label for="mf-vorname">Vorname</label><input type="text" id="mf-vorname" name="vorname" autocomplete="given-name" required></div>
+              <div class="field"><label for="mf-nachname">Nachname</label><input type="text" id="mf-nachname" name="nachname" autocomplete="family-name" required></div>
+            </div>
+            <div class="field"><label for="mf-firma">Firma (optional)</label><input type="text" id="mf-firma" name="firma" autocomplete="organization"></div>
+            <div class="field"><label for="mf-email">E-Mail</label><input type="email" id="mf-email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="mf-telefon">Telefon (optional)</label><input type="tel" id="mf-telefon" name="telefon" autocomplete="tel"></div>
+            <div class="field"><label for="mf-strasse">Straße und Hausnummer *</label><input type="text" id="mf-strasse" name="strasse" autocomplete="street-address" required></div>
+            <div class="grid cols-2">
+              <div class="field"><label for="mf-plz">Postleitzahl *</label><input type="text" id="mf-plz" name="plz" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required></div>
+              <div class="field"><label for="mf-ort">Ort *</label><input type="text" id="mf-ort" name="ort" autocomplete="address-level2" required></div>
+            </div>
+            <div class="field"><label for="mf-nachricht">Wunsch und Hinweise (optional)</label><textarea id="mf-nachricht" name="nachricht" rows="3"></textarea></div>
+            <div class="field check"><input type="checkbox" id="mf-agb" required> <label for="mf-agb" style="font-weight:400">Ich habe die <a href="agb.html" target="_blank" rel="noopener">AGB</a> gelesen und akzeptiere sie. Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis genommen.</label></div>
+            <div class="muster-foot">
+              <button type="button" class="btn ghost" id="muster-zurueck">Zurück</button>
+              <button type="submit" class="btn" id="muster-bestaetigen">Bestätigen und senden</button>
+            </div>
+            <p class="form-status" id="muster-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
       <script src="muster-daten.js?v=2"></script>
       <script>
-        // Muster-Auswahl: Referenzen nach Family gruppiert, Filter (Family, Finish, Textur), Suche, Auswahl, E-Mail
+        // Muster-Auswahl: deutsche Begriffe, Suche mit Synonymen (Stein/Stone, Stahl/Steel), Filter, Anfrage per Formular
         (function () {
           var data = window.MUSTER_DATA || [];
+          var WEB3FORMS_KEY = '8228407a-d5ff-4ad3-a4cd-3da2a693748d';
+          var DE = {
+            family: { 'Wood': 'Holz', 'Stone': 'Stein', 'Steel': 'Stahl & Metall', 'Textile': 'Textil', 'Color': 'Unifarben', 'Organic': 'Organisch' },
+            finish: { 'Matt': 'Matt', 'Gloss': 'Glänzend', 'Metallic': 'Metallic', 'Silk': 'Seidenmatt' },
+            texture: { 'Non-Textured': 'Unstrukturiert (glatt)', 'Small Grain': 'Feinkorn', 'Textured': 'Strukturiert' }
+          };
+          // Suchbegriffe: deutsch, englisch und verwandte Wörter
+          var SYN = {
+            'Wood': 'holz wood', 'Stone': 'stein stone marmor schiefer', 'Steel': 'stahl metall steel metal', 'Textile': 'textil stoff textile', 'Color': 'unifarben farbe color', 'Organic': 'organisch organic',
+            'Matt': 'matt matte', 'Gloss': 'glanz glänzend gloss', 'Metallic': 'metallic metall', 'Silk': 'seide silk seidenmatt',
+            'Non-Textured': 'glatt unstrukturiert non-textured', 'Small Grain': 'feinkorn small grain', 'Textured': 'strukturiert textured'
+          };
           var modal = document.getElementById('muster-modal');
           var list = document.getElementById('muster-list');
           var search = document.getElementById('muster-suche');
           var count = document.getElementById('muster-anzahl');
-          var send = document.getElementById('muster-senden');
+          var weiter = document.getElementById('muster-weiter');
           var fFamily = document.getElementById('muster-f-family');
           var fFinish = document.getElementById('muster-f-finish');
           var fTexture = document.getElementById('muster-f-texture');
+          var step1 = document.getElementById('muster-step1');
+          var step2 = document.getElementById('muster-step2');
           var chosen = {};
 
-          function uniq(key) {
-            var seen = {};
-            data.forEach(function (it) { if (it[key]) seen[it[key]] = true; });
-            return Object.keys(seen).sort();
+          function uniq(key) { var s = {}; data.forEach(function (it) { if (it[key]) s[it[key]] = true; }); return Object.keys(s).sort(); }
+          function fill(sel, values, map) {
+            values.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = (map && map[v]) || v; sel.appendChild(o); });
           }
-          function fillSelect(sel, values) {
-            values.forEach(function (v) {
-              var o = document.createElement('option');
-              o.value = v; o.textContent = v; sel.appendChild(o);
-            });
-          }
-          fillSelect(fFamily, uniq('family'));
-          fillSelect(fFinish, uniq('finish'));
-          fillSelect(fTexture, uniq('texture'));
+          fill(fFamily, uniq('family'), DE.family);
+          fill(fFinish, uniq('finish'), DE.finish);
+          fill(fTexture, uniq('texture'), DE.texture);
 
-          function label(it) {
-            return it.group + ' · ' + it.name + ' (' + [it.color, it.finish, it.texture].filter(Boolean).join(', ') + ')';
+          function de(it) {
+            return [DE.family[it.family] || it.family, DE.finish[it.finish] || it.finish, DE.texture[it.texture] || it.texture].filter(Boolean).join(', ');
           }
-
+          function label(it) { return it.group + ' · ' + it.name + ' (' + [it.color].concat([de(it)]).filter(Boolean).join(', ') + ')'; }
+          function haystack(it) {
+            return [it.id, it.group, it.name, it.color, it.family, it.finish, it.texture, SYN[it.family], SYN[it.finish], SYN[it.texture], DE.family[it.family], DE.finish[it.finish], DE.texture[it.texture]].join(' ').toLowerCase();
+          }
           function matches(it) {
-            var q = (search.value || '').toLowerCase();
             if (fFamily.value && it.family !== fFamily.value) return false;
             if (fFinish.value && it.finish !== fFinish.value) return false;
             if (fTexture.value && it.texture !== fTexture.value) return false;
-            if (q) {
-              var s = (it.id + ' ' + it.group + ' ' + it.name + ' ' + it.family + ' ' + it.color + ' ' + it.finish + ' ' + it.texture).toLowerCase();
-              if (s.indexOf(q) === -1) return false;
-            }
-            return true;
+            var terms = (search.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+            var h = haystack(it);
+            return terms.every(function (term) { return h.indexOf(term) !== -1; });
           }
-
           function render() {
             var groups = {};
-            data.forEach(function (it) {
-              if (!matches(it)) return;
-              var f = it.family || 'Sonstige';
-              (groups[f] = groups[f] || []).push(it);
-            });
+            data.forEach(function (it) { if (!matches(it)) return; var f = DE.family[it.family] || it.family || 'Sonstige'; (groups[f] = groups[f] || []).push(it); });
             var html = '';
             Object.keys(groups).sort().forEach(function (f) {
               html += '<h3 class="muster-group">' + f + ' (' + groups[f].length + ')</h3>';
@@ -129,16 +157,16 @@
                 html += '<label class="muster-item" for="' + id + '"><input type="checkbox" id="' + id + '" value="' + it.id + '"' + (chosen[it.id] ? ' checked' : '') + '> <span>' + label(it) + '</span></label>';
               });
             });
-            list.innerHTML = html || '<p class="hint">Keine Referenz gefunden. Bitte Filter zurücksetzen.</p>';
+            list.innerHTML = html || '<p class="hint">Keine Referenz gefunden. Bitte Suche oder Filter anpassen.</p>';
           }
-
           function update() {
             var n = Object.keys(chosen).length;
             count.textContent = n + ' ausgewählt';
-            send.disabled = n === 0;
+            weiter.disabled = n === 0;
           }
+          function chosenList() { return data.filter(function (it) { return chosen[it.id]; }); }
 
-          function open() { modal.hidden = false; search.focus(); }
+          function open() { step1.hidden = false; step2.hidden = true; modal.hidden = false; search.focus(); }
           function close() { modal.hidden = true; }
 
           document.getElementById('muster-open').addEventListener('click', open);
@@ -147,17 +175,41 @@
           document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
           search.addEventListener('input', render);
           [fFamily, fFinish, fTexture].forEach(function (s) { s.addEventListener('change', render); });
-
           list.addEventListener('change', function (e) {
             if (e.target.type !== 'checkbox') return;
             if (e.target.checked) chosen[e.target.value] = true; else delete chosen[e.target.value];
             update();
           });
 
-          send.addEventListener('click', function () {
-            var lines = data.filter(function (it) { return chosen[it.id]; }).map(function (it) { return '- ' + it.group + ' ' + it.name + ' (Nr. ' + it.id + ', ' + [it.family, it.color, it.finish, it.texture].filter(Boolean).join(', ') + ')'; });
-            var body = 'Hallo Christophe,\n\nich möchte folgende Muster bestellen:\n\n' + lines.join('\n') + '\n\nVielen Dank!';
-            window.location.href = 'mailto:info@moebelfolierung-hochwald.com?subject=' + encodeURIComponent('Musterbestellung') + '&body=' + encodeURIComponent(body);
+          weiter.addEventListener('click', function () {
+            document.getElementById('muster-zusammenfassung').textContent = chosenList().map(function (it) { return it.name + ' (Nr. ' + it.id + ')'; }).join(', ');
+            step1.hidden = true; step2.hidden = false;
+            document.getElementById('mf-vorname').focus();
+          });
+          document.getElementById('muster-zurueck').addEventListener('click', function () { step2.hidden = true; step1.hidden = false; });
+
+          step2.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var status = document.getElementById('muster-status');
+            var btn = document.getElementById('muster-bestaetigen');
+            var items = chosenList().map(function (it) { return '- ' + it.group + ' ' + it.name + ' (Nr. ' + it.id + ', ' + de(it) + ')'; }).join('\n');
+            var fd = new FormData();
+            fd.append('access_key', WEB3FORMS_KEY);
+            fd.append('subject', 'Musterbestellung über die Website');
+            fd.append('from_name', 'Musterbestellung Website');
+            ['vorname','nachname','firma','email','telefon','strasse','plz','ort','nachricht'].forEach(function (n) {
+              var el = document.getElementById('mf-' + n); fd.append(n, el ? el.value : '');
+            });
+            fd.append('muster', items);
+            btn.disabled = true; status.textContent = 'Wird gesendet …';
+            fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
+              .then(function (r) { return r.json(); })
+              .then(function (j) {
+                if (j.success) { status.textContent = 'Vielen Dank! Deine Musterbestellung ist angekommen. Ich melde mich bei dir.'; step2.reset(); chosen = {}; render(); update(); }
+                else { status.textContent = 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib mir direkt.'; }
+              })
+              .catch(function () { status.textContent = 'Keine Verbindung. Bitte versuch es später noch einmal.'; })
+              .then(function () { btn.disabled = false; });
           });
 
           render();

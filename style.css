@@ -128,6 +128,9 @@ a.cat-card:hover .cat-link { opacity: 1; text-decoration: underline; }
 .muster-filter { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 8px; }
 .muster-filter label { font-size: .85rem; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
 .muster-filter select { padding: 6px 8px; border: 1px solid #C5CDD6; border-radius: 8px; font: inherit; font-size: .9rem; background: #fff; }
+#muster-step2 { overflow-y: auto; }
+#muster-step2 .field { margin-bottom: 10px; }
+#muster-step2 .check { display: flex; gap: 8px; align-items: flex-start; }
 .muster-list { overflow-y: auto; flex: 1; min-height: 200px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; }
 .muster-group { font-size: .9rem; color: var(--blue-dark); margin: 12px 0 4px; }
 .muster-item { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: .92rem; cursor: pointer; }
